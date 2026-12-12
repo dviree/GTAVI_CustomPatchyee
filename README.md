@@ -1,196 +1,186 @@
-<h1 align="center">VI-Patch</h1>
+# GTA VI CustomPatch (`GTAVI_CustomPatch`)
 
-<p align="center">
-  <strong>Patches for Grand Theft Auto VI PS5.</strong><br>
-</p>
+[![Release](https://img.shields.io/github/v/release/Pouyatalebian/GTAVI_CustomPatch?color=ff2e97&label=Release)](https://github.com/Pouyatalebian/GTAVI_CustomPatch/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-PS5%20FW%2011.60-0070d1)](https://github.com/Pouyatalebian/GTAVI_CustomPatch)
+[![Game](https://img.shields.io/badge/Target-PPSA38500%20v01.002.002-00e5ff)](https://github.com/Pouyatalebian/GTAVI_CustomPatch)
+[![WebUI](https://img.shields.io/badge/Offline%20WebUI-Port%2047972-1f6247)](https://github.com/Pouyatalebian/GTAVI_CustomPatch)
+[![Upstream](https://img.shields.io/badge/Forked%20from-ZiZc3%2FVI--Patch-6e5494)](https://github.com/ZiZc3/VI-Patch)
 
-<p align="center">
-  <code>PPSA38500</code> &nbsp;&middot;&nbsp;
-  <code>v01.002.001</code> &nbsp;&middot;&nbsp;
-  <code>v01.002.002</code>
-</p>
+**GTA VI CustomPatch** (`By Põùýæ`) is a lightweight, standalone PS5 daemon and offline WebUI patcher for **Grand Theft Auto VI (`PPSA38500` v01.002.002)** on **PS5 Firmware 11.60**, forked from [`ZiZc3/VI-Patch`](https://github.com/ZiZc3/VI-Patch).
 
----
+It runs silently in the background, watches for `PPSA38500` launches, verifies stock game bytes before writing, avoids subtitle/co-resident payload memory collisions, and exposes a DualSense-friendly offline WebUI on port **`47972`**.
 
-VI-Patch is a set of patches for Grand Theft Auto VI. Use them with [PS Patch System](https://github.com/illusionyy/ps-patch-system), or with the **VI-Patch Payload**.
+> 🌐 [خلاصه فارسی و راهنمای سریع (Persian Summary)](#persian-summary)
 
 ---
 
-## Patches
+## Specifications
 
-- **Unlock FPS (XML only)**: 60 FPS at 60 Hz, or 120 FPS at 120 Hz (forced on in PS Patch System settings).
-
-- **60 FPS**: removes the 30 fps cap. Needs 120 Hz forced on in PS Patch System settings.
-
-- **40 FPS**: locks the game at a steady 40 FPS. Needs 120 Hz output (forced on in PS Patch System settings).
-
-- **1080p**: renders the game at 1080p instead of 1440p. Works on its own (30 FPS) or together with 60 FPS.
-
-- **720p**: renders at 720p instead of 1440p, Use it together with 60 FPS.
-
-- **PS5 Pro (TAA / PSSR) preset**: The game uses the base PS5 graphics preset, for more FPS. **with TAA** gives the most FPS; **with PSSR** keeps the Pro's PSSR upscaler Use only one. Made By [Criminal](https://github.com/TheaCriminal) and Raul.
-
-- **Ultrawide 21:9 / 32:9**: for ultrawide monitors. The game renders 21:9 or 32:9 squeezed into the 16:9 signal (the PS5 only outputs 16:9), and your monitor stretches it back. Not compatible with Third person FOV patch.
-
-- **Weather fix**: on version 01.002.001 the weather gets stuck on sunny days (a game bug). This brings back rain, storms, hurricanes, fog and the four seasons.
-
-- **Weather fix Classic**: the first Weather fix. Rain, storms, fog and all seasons come back, without following the story chapters. Use this **or** Weather fix, not both.
-
-- **Uncensored Experimental Patch**: Australia/New Zealand version Restores the removed items and their stamina boost.
-
-- **Close game fix**: fixes the hang and the `CE-108255-1` error when you close the game. Made by [Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches).
-
-- **First person**: press **R3** + **D-pad Right** to switch between first and third person. FOV can be change using the Unlock hidden settings patch.
-
-- **Skip intro logos**: the Rockstar logo movie is skipped, so the game goes straight to loading.
-
-- **Mandy replaces Lucia**: Lucia becomes Mandy, with her own face, body and outfits. Works in a new game and on loaded saves: on a save, Lucia's saved look turns into Mandy a few seconds after loading.
-
-- **Vicky replaces Lucia**: Lucia becomes Vicky, with her own face and default outfit. Just a model swap, expect bugs. Works in a new game and on loaded saves: on a save, Lucia's saved look turns into Vicky a few seconds after loading.
-
-- **Custom radio (payload only)**: a new **Custom** station in the radio wheel that plays **your own music**. Put **MP3, FLAC, OGG or WAV** files in `/data/vi-patch/radio/` or in a folder called `radio` on a USB drive. In a car, open the radio wheel and pick **Custom** (the [VI icon](https://github.com/ZiZc3/VI-Patch/blob/main/src/icon/custom-icon-flat.png)).
-  - **Folders:** make folders inside `radio`, one per playlist (up to 16). Each one shows its own name and picture in the wheel (put a `cover.png` or `cover.jpg` in the folder).
-  - **Controls:** **R2 / L2** (wheel open) = next / previous song · **L3** (wheel open) = next folder · **L3 + D-pad Right / Left** = next / previous song anytime.
-> [!NOTE]
-> **Custom radio** needs Unlock hidden settings = 1 to show song names, folder names and covers in the radio wheel.
-
-- **Unlock hidden settings (payload only)**: shows the settings game hide in the menu. **Camera → First Person** field of view and in vehicles, head bob, camera auto level, first person in cover / vehicles / ragdoll, hood camera, underwater and **Controller → First Person Aim and Look** first-person look and aim sensitivity and acceleration, plus mouse settings.
-
-- **Third person FOV (payload only)**: a wider or closer third-person view, set in `/data/vi-patch/fov.txt` and can be changed while you play.
-
-- **No clothing**: hold **D-pad Down** and press **R3** to take the clothes off. Do it again to put them back on. Works on Jason and Lucia.
-
-- **Freecam**: press **R3** + **D-pad Left** to fly the camera freely, and again to go back. **Left stick** moves, **right stick** looks, **R1** / **L1** go up / down, hold **R2** to go faster or **L2** to go slower, **D-pad Up** / **Down** double or halve the speed (with the payload it is kept in `/data/vi-patch/freecam.txt`). The game keeps running and the character stays where it is. Made by [SoftCastleCode](https://github.com/SoftCastleCode).
-
-- **Gyro aim**: aim by moving your controller. Hold **L2** in third person, first person and when aiming down sights (**R3** while aiming in first person). In the payload it is the **Gyro Aim** row in the **VI-PATCH** tab (off by default). The **Camera** tab has separate **Gyro Sensitivity X** and **Gyro Sensitivity Y** sliders for the left/right and up/down sensitivity.
-
-- **Gore dead bodies**: now you can shoot off heads, arms and legs of dead bodies too.
-
-- **Dismemberment**: shoot off heads, arms and legs. Pick how often: 25%, 50% or 100% (100% = one shot). In the payload it is the **Dismemberment** slider (0-100) in the **VI-PATCH** tab → **Gore**.
-
-- **Explosion dismemberment**: every explosion near a person blows arms, legs and heads off, on living people and on dead bodies (rockets, grenades, cars blowing up). Works together with Gore dead bodies.
-
-- **No criminal profile**: crimes no longer lower your criminal profile. It always shows Professional, like a new game, also on old saves.
-
-- **No Vignette**: no dark corners when you drive fast or aim.
-
-- **No Dark Edges**: removes the darkening at the top, bottom and sides of the screen.
-
-- **No Motion Blur**: fully removes the motion blur, The game's own setting only lowers it.
-
-- **No Bloom**: removes the bloom glow around lights, the sun and the sky.
-
-- **No depth of field**: turns off the depth of field effect.
-
-- **No lens flare**: removes lens flares from the sun and lights.
-
-- **No Camera Shake**: removes the camera shake when shooting, from explosions and while driving fast.
-
-- **Color filter (payload only)**: give the whole game a color look from the VI-PATCH tab → Picture. Color Filter picks the look Changes live and is kept for the next start; the game's own effects (and cutscenes that use them) take over while they run. **Needs Unlock hidden settings**. Made by [SoftCastleCode](https://github.com/SoftCastleCode).
-
-  <table>
-  <tr><td align="center"><a href="images/color-filter/off.jpg"><img src="images/color-filter/off.jpg" width="260" alt="0 Off (the game)"></a><br>0 Off (the game)</td><td align="center"><a href="images/color-filter/vice-neon.jpg"><img src="images/color-filter/vice-neon.jpg" width="260" alt="1 Vice Neon"></a><br>1 Vice Neon</td><td align="center"><a href="images/color-filter/miami-pink.jpg"><img src="images/color-filter/miami-pink.jpg" width="260" alt="2 Miami Pink"></a><br>2 Miami Pink</td></tr>
-  <tr><td align="center"><a href="images/color-filter/mexico-filter.jpg"><img src="images/color-filter/mexico-filter.jpg" width="260" alt="3 Mexico Filter"></a><br>3 Mexico Filter</td><td align="center"><a href="images/color-filter/golden-hour.jpg"><img src="images/color-filter/golden-hour.jpg" width="260" alt="4 Golden Hour"></a><br>4 Golden Hour</td><td align="center"><a href="images/color-filter/synthwave.jpg"><img src="images/color-filter/synthwave.jpg" width="260" alt="5 Synthwave"></a><br>5 Synthwave</td></tr>
-  <tr><td align="center"><a href="images/color-filter/noir.jpg"><img src="images/color-filter/noir.jpg" width="260" alt="6 Noir"></a><br>6 Noir</td><td align="center"><a href="images/color-filter/old-film.jpg"><img src="images/color-filter/old-film.jpg" width="260" alt="7 Old Film"></a><br>7 Old Film</td><td align="center"><a href="images/color-filter/night-vision.jpg"><img src="images/color-filter/night-vision.jpg" width="260" alt="8 Night Vision"></a><br>8 Night Vision</td></tr>
-  <tr><td align="center"><a href="images/color-filter/bleach.jpg"><img src="images/color-filter/bleach.jpg" width="260" alt="9 Bleach"></a><br>9 Bleach</td><td align="center"><a href="images/color-filter/cold-blue.jpg"><img src="images/color-filter/cold-blue.jpg" width="260" alt="10 Cold Blue"></a><br>10 Cold Blue</td><td align="center"><a href="images/color-filter/matrix.jpg"><img src="images/color-filter/matrix.jpg" width="260" alt="11 Matrix"></a><br>11 Matrix</td></tr>
-  </table>
+| Item | Value |
+| :--- | :--- |
+| **Author** | `Põùýæ` (forked from [`ZiZc3/VI-Patch`](https://github.com/ZiZc3/VI-Patch)) |
+| **Current Version** | `v1.2.1` |
+| **Target Title / Version** | `PPSA38500` — `01.002.002` (Base `0x400000`) |
+| **Tested PS5 Firmware** | `11.60` (built with `ps5-payload-sdk` / `prospero-clang`) |
+| **Lock Port / WebUI Port** | `47971` (UDP instance lock) · `47972` (TCP HTTP WebUI) |
+| **Config & Log Paths** | `/data/gtavi_custom/config.txt` · `/data/gtavi_custom/custompatch.log` |
+| **Custom Radio Folders** | `/data/vi-patch/radio/` · `/data/gtavi_custom/radio/` · `/mnt/usb*/radio/` |
+| **Own RWX Block** | `0x0e800000..0x0e840000` (`256 KB` inside `PPSA38500`) |
 
 ---
 
-## XML or Payload?
+## Key Architecture & Safety Guarantees
 
-Most patches work with **both**. A few don't:
-
-- 📦 **Payload only:** Custom radio · Unlock hidden settings · Third person FOV · Color filter · 120 Hz switch
-- 📄 **XML only:** Unlock FPS
-
-> [!NOTE]
-> Patches marked **(payload only)** or **(XML only)** in the list below only work with that one.
+- **Zero `SIGSTOP` / `SIGCONT`:** Never suspends the game process while applying patches.
+- **Stock Byte Verification (`stock_check=MATCH`):** Every patch site verifies original `PPSA38500` (`01.002.002`) bytes before patching and skips mismatched sites safely.
+- **Subtitle & Co-Resident Blacklist:** Strictly reserves `.text` tail regions (`0x08f692dc..0x08f6aad0`, `0x08f6b000..0x08f6b320`, and `0x08f6b820..0x08f6b8b0`) and runs live `cave_busy` checks so co-resident Persian subtitle payloads remain untouched.
+- **Dedicated Ports (`47971` / `47972`):** Isolated from `VI-Patch` ports (`47961` / `47261` / `47991` / `8099`).
+- **Auto-Reload on Every Game Launch:** Re-reads `/data/gtavi_custom/config.txt` whenever `PPSA38500` starts and resets runtime state cleanly when the game exits.
+- **DualSense-Optimized Offline WebUI:** Built specifically for PS5 `WebKit2` (`http://127.0.0.1:47972/` or `http://<PS5-IP>:47972/`), with full D-pad navigation (`✕` toggle/step, `□` Save, `△` Recommended Preset, `○` Close) and automatic browser launch (`web_auto_open=1`).
 
 ---
 
-Use either the XML or the payload, not both.
+## Included Patches & Features (`src/`)
 
-## Run XML
+All options are persisted as `key=value` entries in `/data/gtavi_custom/config.txt` and controllable live or pre-launch from the WebUI:
 
-You need a PS5 with **[PS Patch System](https://github.com/illusionyy/ps-patch-system)** running.
+### 1. Essential Fixes
+- `weather_fix` — Full 181-day weather cycle fix (default ON)
+- `sky_fix` — Sky & side darkening fix across 5 sites using immutable `.rodata` (`0x09c88ea0`) (default ON)
+- `close_fix` — Prevents game close hang / `CE-108255-1` (`0x065742c0`) (default ON)
+- `weather_fix_classic` — Classic weather cycle fix
+- `weather_fix_xml` — XML-style story weather fix
 
-1. Copy `PPSA38500.xml` to `/data/user/patches/xml_prospero/`.
-2. Turn on the patches you want in PS Patch System.
-3. Start the game.
+### 2. Frame Rate, Resolution & PS5 Pro
+- `fps_60` / `fps_40` — 60 FPS cap removal / 40 FPS lock
+- `res_1080p` / `res_720p` — Render target presets (`1080p` / `720p`)
+- `ps5_pro_pssr` / `ps5_pro_taa` — Base PS5 preset on PS5 Pro with PSSR or TAA
 
-## Run Payload
+### 3. Graphics, Visuals, Ultrawide & Color Filters
+- `no_motion_blur`, `no_depth_of_field`, `no_vignette` (default ON), `no_dark_edges`, `no_bloom`, `no_lens_flare`
+- `ultrawide_21_9` / `ultrawide_32_9` — Ultrawide aspect ratio support
+- `fov_pct` — Custom third/first-person FOV percentage (`0` = off, `35..400`)
+- `color_filter` & `color_filter_strength` (`0..10`) — Live color grading with 11 presets (`0` Off, `1` Vice Neon, `2` Miami Pink, `3` Mexico Filter, `4` Golden Hour, `5` Synthwave, `6` Noir, `7` Old Film, `8` Night Vision, `9` Bleach, `10` Cold Blue, `11` Matrix)
 
-1. Send `vi-patch.elf` with your payload loader **before** you start the game.
-2. Start the game.
-3. 60 FPS and Weather fix on by default. and you can enable other patches in `/data/vi-patch/vipatch.txt`
+### 4. Camera, Gameplay & Action
+- `first_person` — First-person toggle (`R3 + D-pad Right`) (default ON)
+- `freecam` — Relocated Freecam (`0x0e804000`), compatible with `max_criminal` and `gyro_aim`
+- `no_camera_shake` — Disables camera shake
+- `gyro_aim` — Motion-sensor aiming
+- `dismemberment`, `dismemberment_chance` (`0..100%`), `gore_dead` — Gore and explosion dismemberment controls
+- `unlock_hidden` — Unlocks hidden in-game settings menus
+- `skip_intro` — Skips Rockstar startup intro movie
+- `uncensored` — Restores uncensored content (default ON)
 
-> [!TIP]
-> **Choose your patches** in `/data/vi-patch/vipatch.txt` (made on the first run). Set a patch to `1` for on or `0` for off, then send the payload again before you start the game.
->
-> ```ini
-> 60 FPS=1
-> 40 FPS=0
-> 120 Hz=1
-> 1080p=0
-> 720p=0
-> First person=0
-> No Vignette=0
-> No depth of field=0
-> No lens flare=0
-> No Motion Blur=0
-> No Bloom=0
-> No Camera Shake=0
-> Gore dead bodies=0
-> No criminal profile=0
-> Explosion dismemberment=0
-> Freecam=0
-> Gyro aim=0
-> Custom radio=0
-> Skip intro logos=0
-> Weather fix=1
-> Weather fix Classic=0
-> No clothing=0
-> Mandy replaces Lucia=0
-> Vicky replaces Lucia=0
-> Close game fix=0
-> Uncensored=0
-> PS5 preset on PS5 Pro with PSSR=0
-> PS5 preset on PS5 Pro with TAA=0
-> No Dark Edges=0
-> Unlock hidden settings=1
-> Ultrawide 21:9=0
-> Ultrawide 32:9=0
-> FOV=1
-> ```
+### 5. Custom Radio
+- `custom_radio`, `custom_radio_vol` (`0..10`), `custom_radio_car_only` — Plays local `MP3`, `FLAC`, `WAV`, and `OGG` files from `/data/vi-patch/radio/`, `/data/gtavi_custom/radio/`, or `/mnt/usb*/radio/` on the **Custom** station in the radio wheel (deploys embedded `vi-radio.elf` to `/data/gtavi_custom/vi-radio.elf`).
 
-### Payload Manager
+### 6. Cheats, Stats & Wanted Level (`v1.2.1`)
+- `unlimited_cash_20k` (default ON), `no_money_decrease`
+- `max_relationship` (default ON), `max_criminal`, `no_criminal`
+- `max_strength`, `max_cardio`, `max_focus`
+- `never_wanted` — Disables police pursuit (mutually exclusive with star steppers)
+- `wanted_increase` (`L3 + D-pad Up`) — Adds `+1` wanted star (up to `5`)
+- `wanted_decrease` (`L3 + D-pad Down`) — Removes `-1` wanted star (down to `0`)
 
-Install and update the payload from **[PS5 Payload Manager](https://github.com/itsPLK/ps5-payload-manager)**:
+### 7. Character Models & Clothing
+- `no_clothing` — Toggle character clothing (`Hold D-pad Down + R3`) (default ON)
+- `mandy_lucia` (default ON) / `vicky_lucia` — Replace Lucia with Mandy or Vicky
 
-1. Go to **Settings** → **Manage Sources** → **Add Source**.
-2. Paste this URL and press **Add**:
+---
+
+## Installation & Usage on PS5 (FW 11.60)
+
+> Make sure `elfldr` (port `9021`), `kstuff`, and `ShadowMount+` are already loaded on your PS5.
+
+### Method A: Y2JB / WebKit Autoloader (`autoload.txt`)
+1. Copy `GTAVI_CustomPatch_v1.2.1.elf` to `/data/ps5_autoloader/` on your PS5 (via FTP) or into `ps5_autoloader/` on a USB drive.
+2. Add it at the end of `autoload.txt` after `sm1.7b12.elf` (with a short delay so ShadowMount finishes initial scanning):
+   ```text
+   sm1.7b12.elf
+   !3000
+   GTAVI_CustomPatch_v1.2.1.elf
    ```
-   https://github.com/ZiZc3/VI-Patch/releases/latest/download/payloads.json
-   ```
-3. Install **VI-Patch** from the **Get Payloads** category. New versions show up as updates.
+3. Run your Y2JB or WebKit Autoloader entrypoint.
 
-> [!IMPORTANT]
-> The patches are made for game version **01.002.001** and **01.002.002** only.
+### Method B: PS5 Payload Manager (`pldmgr`)
+1. Copy `GTAVI_CustomPatch_v1.2.1.elf` into `/data/ps5_autoloader/` (or your `pldmgr` payloads folder).
+2. Open **Payload Manager** on the PS5 or via its web panel and launch `GTAVI_CustomPatch_v1.2.1.elf` before starting GTA VI.
+
+### Method C: Direct Send via `elfldr` (Port `9021`)
+Send the ELF straight from a PC on the same network:
+```bash
+nc <PS5-IP> 9021 < GTAVI_CustomPatch_v1.2.1.elf
+```
+
+### Opening the Offline WebUI
+- **On PS5:** When `web_auto_open=1` (default), the PS5 browser opens `http://127.0.0.1:47972/` automatically if the game is not running.
+- **From PC or Phone:** Open `http://<PS5-IP>:47972/` in any browser on the same LAN/hotspot.
+- **API Endpoints:** `GET /` (WebUI), `GET /api/state` (JSON status + config + parsed patch results), `POST /api/save` (atomic save to `/data/gtavi_custom/config.txt`).
 
 ---
 
-## Credits
+## Building from Source
 
-- **[PS Patch System](https://github.com/illusionyy/ps-patch-system)** by illusionyy: the patch loader
-- **[Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches)**: the Close game fix
-- **[idarius](https://github.com/idarius)** & **[TaPiOn-](https://github.com/TaPiOn-)**: findings behind the Weather fix
-- **Criminal**: the 60 FPS patch, Unlock FPS, the frame-time fix and the PS5 Pro presets
-- **[HSgod](https://github.com/HSgod/ps5-fpsunlocker-gta6)**: research on the 30 FPS cap and the render resolution, and the 120 Hz route
-- **[OverkillLabs3](https://github.com/OverkillLabs3)**: the research and patch behind No Dark Edges
-- **[Kemerd / Broadside-RT](https://github.com/Kemerd/Broadside-RT)**: the projection method used by the FOV patch
-- **[SoftCastleCode](https://github.com/SoftCastleCode)**: the Freecam, the no clothing fix and the Color filter, Mandy / Vicky on loaded saves
-- **[Swordpdf](https://github.com/Swordpdf/ps5-mvfg)**: the 120 Hz timing used by the payload
-- **[mackron / dr_libs](https://github.com/mackron/dr_libs)** and **Sean Barrett / stb_vorbis**: the MP3, FLAC, WAV and OGG decoders of Custom radio (public domain)
-- **[Gyro4All](https://github.com/gfgerard/Gyro4All)** by gfgerard: the camera method behind Gyro aim (MIT)
-- **[lowbit](https://github.com/lowbit)**: the work behind the song name in the wheel, R2 / L2 skip, live broadcast and loudness levelling of Custom radio, and Custom in stereo
+Requires [`ps5-payload-sdk`](https://github.com/ps5-payload-dev/sdk) (`PS5_PAYLOAD_SDK` environment variable set and `prospero-clang` available in `PATH`):
+
+```bash
+export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+make -C src clean
+make -C src
+```
+
+The Makefile compiles with `-Wall -Wextra -Werror -Os`, links `-lSceSystemService -lSceUserService`, strips unneeded symbols, and outputs `GTAVI_CustomPatch_v1.2.1.elf` in both `src/` and the repository root.
+
+---
+
+## Troubleshooting
+
+- **WebUI does not open (`http://<PS5-IP>:47972` unreachable):**
+  Check `/data/gtavi_custom/custompatch.log` via FTP. Another instance may already hold UDP lock port `47971`.
+- **Changes saved in WebUI did not take effect mid-game:**
+  Static binary patches apply at game launch (`PPSA38500` attach). Save your settings, close GTA VI, and relaunch it (runtime parameters like `fov_pct`, `color_filter`, `custom_radio`, and `wanted_*` sync live when `own_block` is active).
+- **`CONFLICT(cave_busy)` or `CONFLICT(subtitle_blacklist)` in WebUI status:**
+  This is intentional protection—CustomPatch detected occupied cave bytes (such as a co-resident subtitle payload) and skipped overwriting that region to prevent a crash.
+- **Game version mismatch (`stock_check=MISMATCH`):**
+  Verify your dump/FPKG is `PPSA38500` version `01.002.002`.
+
+---
+
+## Credits & Upstream Attribution
+
+`GTAVI_CustomPatch` is forked from **[`ZiZc3/VI-Patch`](https://github.com/ZiZc3/VI-Patch)**. All core GTA VI patch discoveries and upstream modules are credited to their respective authors:
+
+- **ZiZc3** — Upstream [`VI-Patch`](https://github.com/ZiZc3/VI-Patch) project
+- **illusionyy** — PS Patch System
+- **Eizovoid** — Close game fix (`CE-108255-1`)
+- **idarius & TaPiOn-** — Weather fix research
+- **Criminal** — 60 FPS patch, frame-time fix, PS5 Pro presets
+- **HSgod** — 30 FPS cap & render resolution research
+- **OverkillLabs3** — No Dark Edges research & patch
+- **Kemerd / Broadside-RT** — Projection method for FOV
+- **SoftCastleCode** — Freecam, No Clothing fix, Color Filters, Mandy/Vicky save handling
+- **Swordpdf** — 120 Hz timing
+- **mackron (`dr_libs`) & Sean Barrett (`stb_vorbis`)** — MP3, FLAC, WAV, and OGG decoders
+- **gfgerard (`Gyro4All`)** — Gyro aim camera method
+- **lowbit** — Custom Radio wheel song names, R2/L2 skip, stereo & loudness levelling
+
+---
+
+<a id="persian-summary"></a>
+
+## خلاصه فارسی (`GTAVI_CustomPatch`)
+
+**`GTAVI_CustomPatch`** (ساخته‌شده توسط **Põùýæ** و فورک‌شده از پروژه‌ی [`ZiZc3/VI-Patch`](https://github.com/ZiZc3/VI-Patch)) یک پیلود سبک و مستقل برای کنسول **PS5 (فریمور `11.60`)** و بازی **GTA VI (`PPSA38500` نسخه `01.002.002`)** است که تنظیمات و پچ‌های بازی را از طریق یک **پنل وب آفلاین روی پورت `47972`** و فایل `/data/gtavi_custom/config.txt` مدیریت می‌کند.
+
+### ویژگی‌های کلیدی نسخه `v1.2.1`
+- **ایمنی و عدم تداخل با فارسی‌ساز:** پیش از اعمال هر پچ بایت‌های اصلی بازی چک می‌شوند (`stock_check=MATCH`)، هیچ `SIGSTOP/SIGCONT` استفاده نمی‌شود و ناحیه حافظه‌ی پچ‌های فارسی‌ساز (`0x08f692dc..0x08f6aad0` و `0x08f6b000..0x08f6b320`) کاملاً محافظت شده است.
+- **کنترل سطح تعقیب پلیس (جدید در `v1.2.1`):** قابلیت `Never Wanted` (حذف کامل پلیس) و افزایش/کاهش لحظه‌ای ستاره پلیس با دسته داخل بازی (`L3 + D-pad Up` و `L3 + D-pad Down`).
+- **پچ‌های گرافیکی، فریم‌ریت و گیم‌پلی:** `60/40 FPS`، وضوح `1080p/720p`، پروفایل‌های `PS5 Pro (PSSR/TAA)`، نسبت عریض `21:9` و `32:9`، حذف تاری حرکت/عمق میدان/لرزش/لبه تیره، ۱۱ فیلتر رنگ زنده، دوربین آزاد (`Freecam`)، نشانه ژیروسکوپ، رادیو اختصاصی، تنظیمات `FOV %`، فیکس آب‌وهوا، فیکس آسمان و فیکس کرش بستن بازی (`CE-108255-1`).
+- **دو فایل باینری در Release:**
+  1. `GTAVI_CustomPatch_v1.2.1.elf` — نسخه استاندارد رسمی `v1.2.1`.
+  2. `GTAVI_CustomPatch_v1.2.1_PS5Farsisaz.elf` — همان نسخه `v1.2.1` با بج غیرقابل‌کلیک `PS5Farsisaz.ir` در هدر WebUI.
+
+### روش اجرای سریع روی PS5
+1. فایل `.elf` را به `/data/ps5_autoloader/` منتقل کنید و در انتهای `autoload.txt` بعد از `sm1.7b12.elf` قرار دهید (با تاخیر `!3000`) **یا** از **Payload Manager** اجرا کنید **یا** مستقیم به پورت `9021` (`elfldr`) بفرستید.
+2. پنل تنظیمات به‌صورت خودکار روی کنسول باز می‌شود؛ از گوشی یا کامپیوتر هم می‌توانید به آدرس `http://<PS5-IP>:47972` بروید، تنظیمات دلخواه را با دکمه مربع (`□`) ذخیره کنید و سپس بازی را اجرا نمایید.

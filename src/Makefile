@@ -1,28 +1,32 @@
-include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
-CFLAGS := -Wall -Wextra -O2
-# Custom radio wheel icon: the one 128x128 RGBA file (swap it here and rebuild)
-ICON ?= icon/custom-icon-flat.rgba
+# Build GTAVI_CustomPatch standalone PS5 daemon (prospero-clang, ps5-payload-sdk)
+ifeq ($(PS5_PAYLOAD_SDK),)
+    ifneq ($(MAKECMDGOALS),clean)
+        $(error PS5_PAYLOAD_SDK is undefined)
+    endif
+else
+    include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
+endif
 
-# make          -> vi-patch.elf (works from a fresh clone: the radio ELFs are committed as vi_radio_elf.h / radiocustom_elf.h)
-# make radio    -> regenerate those two headers from your own vi-radio.elf / radiocustom.elf (see radio/BUILD.md)
-# make private  -> vi-patch-private.elf (only for maintainers who have patches_private.h; skipped otherwise)
-all: ri_icon.h
-	python3 fnv.py --header vi_radio_elf.h radiocustom_elf.h
-	$(CC) $(CFLAGS) -o vi-patch.elf vipatch.c
+TOOL_VERSION := 1.2.1
+ELF := GTAVI_CustomPatch_v$(TOOL_VERSION).elf
 
-ri_icon.h: $(ICON)
-	python3 mk_icon_h.py $(ICON) ri_icon.h
+CFLAGS := -Wall -Wextra -Werror -Os -I. -Icore -Ipatch -Iweb -DCP_APP_VERSION=\"$(TOOL_VERSION)\"
+LIBS := -lSceSystemService -lSceUserService
 
-radio:
-	xxd -i -n vi_radio_elf radio/vi-radio.elf > vi_radio_elf.h
-	xxd -i -n radiocustom_elf radio/custom/radiocustom.elf > radiocustom_elf.h
-	python3 fnv.py --header vi_radio_elf.h radiocustom_elf.h
+SRCS := main.c core/ps5_sys.c core/ptwalk.c patch/cp_config.c patch/cp_patches.c patch/cp_runtime.c web/cp_web.c
+OBJS := $(SRCS:.c=.o)
 
-private: ri_icon.h
-	@if [ -f patches_private.h ]; then $(CC) $(CFLAGS) -DPRIVATE -o vi-patch-private.elf vipatch.c; \
-	 else echo "patches_private.h not found: private build skipped (maintainers only)"; fi
+all: $(ELF)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(ELF): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $@
+	$(STRIP) --strip-unneeded $@ || true
+	cp -f $@ ../$@
 
 clean:
-	rm -f vi-patch.elf vi-patch-private.elf
+	rm -f $(OBJS) $(ELF) ../$(ELF)
 
-.PHONY: all radio private clean
+.PHONY: all clean
