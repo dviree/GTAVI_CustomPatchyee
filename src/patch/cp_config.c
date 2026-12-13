@@ -43,6 +43,7 @@ static const struct cfg_field CFG_FIELDS[] = {
     {"weather_fix_xml",       offsetof(struct cp_config, weather_fix_xml),       0u,   1u},
     {"max_strength",          offsetof(struct cp_config, max_strength),          0u,   1u},
     {"autosave",              offsetof(struct cp_config, autosave),              0u,   1u},
+    {"water_sun_fix",         offsetof(struct cp_config, water_sun_fix),         0u,   1u},
     {"max_cardio",            offsetof(struct cp_config, max_cardio),            0u,   1u},
     {"max_focus",             offsetof(struct cp_config, max_focus),             0u,   1u},
     {"first_person",          offsetof(struct cp_config, first_person),          0u,   1u},
@@ -101,6 +102,7 @@ void cp_config_defaults(struct cp_config *cfg) {
     cfg->sky_fix            = 1u;
     cfg->close_fix          = 1u;
     cfg->autosave           = 1u;
+    cfg->water_sun_fix      = 1u;
     cfg->first_person          = 1u;
     cfg->no_clothing           = 1u;
     cfg->mandy_lucia           = 1u;
@@ -245,7 +247,8 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         "wanted_increase=%u\n"
         "wanted_decrease=%u\n\n"
         "# --- Extras (GTA-6-Patches002) ---\n"
-        "autosave=%u\n\n"
+        "autosave=%u\n"
+        "water_sun_fix=%u\n\n"
         "# --- Web UI (port 47972) ---\n"
         "web_auto_open=%u\n",
         CP_APP_VERSION,
@@ -263,7 +266,7 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         cfg->custom_radio, cfg->custom_radio_vol, cfg->custom_radio_car_only,
         cfg->gyro_aim, cfg->fov_pct, cfg->color_filter, cfg->color_filter_strength,
         cfg->never_wanted, cfg->wanted_increase, cfg->wanted_decrease,
-        cfg->autosave,
+        cfg->autosave, cfg->water_sun_fix,
         cfg->web_auto_open);
 }
 
