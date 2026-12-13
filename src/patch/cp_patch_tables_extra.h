@@ -40,3 +40,46 @@ static const struct cp_patch_line autosave_lines[2] = {
 };
 
 #endif /* CP_PATCH_TABLES_EXTRA_H */
+
+/* fps_120: Pouya's fps_60 sites with 120 instead of 60 (mov eax, 0x78) */
+#ifndef CP_FPS120_TABLE
+#define CP_FPS120_TABLE
+#include "cp_patch_tables_v120.h"
+static const uint8_t fps_120_lines_0_orig[4] = {
+    0x89, 0x88, 0x08, 0x3d,
+};
+static const uint8_t fps_120_lines_0_patch[4] = {
+    0x3e, 0xc3, 0xae, 0x39,
+};
+static const uint8_t fps_120_lines_1_orig[8] = {
+    0xc5, 0xfa, 0x11, 0x05, 0xa5, 0x75, 0xc3, 0x06,
+};
+static const uint8_t fps_120_lines_1_patch[8] = {
+    0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90,
+};
+static const uint8_t fps_120_lines_2_orig[8] = {
+    0xc5, 0xfa, 0x11, 0x05, 0x67, 0xec, 0x9b, 0x06,
+};
+static const uint8_t fps_120_lines_2_patch[8] = {
+    0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90,
+};
+static const uint8_t fps_120_lines_3_orig[7] = {
+    0x41, 0x8b, 0x86, 0x04, 0x02, 0x00, 0x00,
+};
+static const uint8_t fps_120_lines_3_patch[7] = {
+    0xb8, 0x78, 0x00, 0x00, 0x00, 0x66, 0x90,
+};
+static const uint8_t fps_120_lines_4_orig[6] = {
+    0x8b, 0x83, 0x1c, 0x0e, 0x00, 0x00,
+};
+static const uint8_t fps_120_lines_4_patch[6] = {
+    0xb8, 0x78, 0x00, 0x00, 0x00, 0x90,
+};
+static const struct cp_patch_line fps_120_lines[5] = {
+    { 0x0abab4a0u, 4u, fps_120_lines_0_orig, fps_120_lines_0_patch, 0 },
+    { 0x03f73ef3u, 8u, fps_120_lines_1_orig, fps_120_lines_1_patch, 0 },
+    { 0x041ec831u, 8u, fps_120_lines_2_orig, fps_120_lines_2_patch, 0 },
+    { 0x040d2be1u, 7u, fps_120_lines_3_orig, fps_120_lines_3_patch, 0 },
+    { 0x03f73e51u, 6u, fps_120_lines_4_orig, fps_120_lines_4_patch, 0 },
+};
+#endif

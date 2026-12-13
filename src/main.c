@@ -12,6 +12,7 @@
 #include "patch/cp_config.h"
 #include "patch/cp_patches.h"
 #include "patch/cp_runtime.h"
+#include "vt/hz120.h"
 #include "web/cp_web.h"
 
 #include <signal.h>
@@ -52,6 +53,7 @@ int main(void) {
     int replaced = 0;
     unsigned long last_scan_ms = 0ul;
     unsigned long last_own_try_ms = 0ul;
+    unsigned long attach_ms = 0ul;
 
     web_rt.active_pid = 0u;
     web_rt.active_base = 0ull;
@@ -92,7 +94,7 @@ int main(void) {
     while (g_running) {
         unsigned long now = elapsed_ms();
 
-        if (!active_pid || now - last_scan_ms >= (active_pid ? 500ul : 1000ul)) {
+        if (!active_pid || now - last_scan_ms >= (active_pid ? 500ul : (cfg.fps_120 ? 50ul : 1000ul))) {
             uint32_t pid = find_gtavi();
             last_scan_ms = now;
 
@@ -124,6 +126,9 @@ int main(void) {
                         }
                         logmsg("INFO", "attached PPSA38500 pid=%u base=0x%llx (config reloaded)",
                                active_pid, (unsigned long long)active_base);
+                        attach_ms = elapsed_ms();
+                        if (cfg.fps_120 && cp_hz120_start(active_pid, active_base) != 0)
+                            logmsg("ERR", "120 Hz thread failed to start");
                     }
                 }
             }
@@ -136,6 +141,13 @@ int main(void) {
                 if (cfg.custom_radio)
                     cp_radio_prepare_player(&cfg);
             }
+        }
+
+        /* fps_120: the 120 Hz thread freezes GTA VI at boot; never patch at the same time (max 30 s). */
+        if (active_pid && active_base && !patches_done && cp_hz120_busy() &&
+            elapsed_ms() - attach_ms < 30000ul) {
+            usleep(20000);
+            continue;
         }
 
         if (active_pid && active_base && !patches_done) {
