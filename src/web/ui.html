@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -126,24 +126,24 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
     <div class="hdr-top">
       <div class="brand">
         <div class="title">GTA VI CustomPatch v1.2.1 | By Põùýæ</div>
-        <div class="sub">پنل آفلاین مدیریت پچ‌های PPSA38500 (01.002.002) روی PS5 فریم‌ور 11.60 — روان و بهینه برای WebKit2</div>
+        <div class="sub">Offline patch manager for PPSA38500 (01.002.002) on PS5 firmware 11.60</div>
       </div>
       <div class="pills">
-        <span id="gamePill" class="pill wait"><span class="dot"></span><span id="gameTxt">در حال بررسی...</span></span>
-        <span id="cntPill" class="pill">۰ / ۴۵ روشن</span>
-        <span id="appliedPill" class="pill">اعمال‌شده: —</span>
+        <span id="gamePill" class="pill wait"><span class="dot"></span><span id="gameTxt">Checking...</span></span>
+        <span id="cntPill" class="pill">0 / 45 on</span>
+        <span id="appliedPill" class="pill">Applied: —</span>
         <span id="urlPill" class="pill">http://127.0.0.1:47972</span>
       </div>
     </div>
     <div class="toolbar">
       <div class="btns">
-        <button id="btnSave" class="btn primary nav" data-act="save">ذخیره تنظیمات <span class="kbd">□</span></button>
-        <button id="btnPreset" class="btn preset nav" data-act="preset">تنظیمات پیشنهادی <span class="kbd">△</span></button>
-        <button id="btnRefresh" class="btn nav" data-act="refresh">بروزرسانی وضعیت</button>
-        <button id="btnClose" class="btn close nav" data-act="close">بستن صفحه <span class="kbd">○</span></button>
+        <button id="btnSave" class="btn primary nav" data-act="save">Save settings <span class="kbd">□</span></button>
+        <button id="btnPreset" class="btn preset nav" data-act="preset">Recommended settings <span class="kbd">△</span></button>
+        <button id="btnRefresh" class="btn nav" data-act="refresh">Refresh status</button>
+        <button id="btnClose" class="btn close nav" data-act="close">Close page <span class="kbd">○</span></button>
       </div>
       <div id="autoOpenCard" class="auto-open nav" data-key="web_auto_open" tabindex="0">
-        <span>باز شدن خودکار پنل در مرورگر PS5</span>
+        <span>Open this panel automatically in the PS5 browser</span>
         <div id="sw_web_auto_open" class="sw on"></div>
       </div>
     </div>
@@ -152,11 +152,11 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
   <div id="toast" class="toast"></div>
 
   <div class="pad-hint">
-    <span>کنترل دسته DualSense و کیبورد: جهت‌ها برای حرکت،</span>
-    <span class="kbd">X / Enter</span><span>تغییر وضعیت،</span>
-    <span class="kbd">□</span><span>ذخیره،</span>
-    <span class="kbd">△</span><span>پیشنهادی،</span>
-    <span class="kbd">○</span><span>بستن صفحه</span>
+    <span>DualSense and keyboard: arrows to move,</span>
+    <span class="kbd">X / Enter</span><span>toggle,</span>
+    <span class="kbd">□</span><span>save,</span>
+    <span class="kbd">△</span><span>recommended,</span>
+    <span class="kbd">○</span><span>close page</span>
   </div>
 
   <main id="grid" class="grid"></main>
@@ -165,7 +165,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
 <script>
 (function(){
   var CF_NAMES = [
-    "خاموش (0)",
+    "Off (0)",
     "Vice Neon (1)",
     "Miami Pink (2)",
     "Mexico Filter (3)",
@@ -181,98 +181,98 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
 
   var CATS = [
     {
-      title: "فیکس‌های ضروری",
+      title: "Essential fixes",
       items: [
-        {k:"weather_fix", n:"فیکس کامل آب‌وهوا (۱۸۱ روزه)", d:"رفع گیر کردن هوا در زمستان و رفع GetForecastForDate بدون خطا"},
-        {k:"sky_fix", n:"فیکس آسمان و روشنایی کناری", d:"اصلاح باگ آسمان و سایه کناری با ثوابت امن .rodata"},
-        {k:"close_fix", n:"فیکس بستن بازی (CE-108255-1)", d:"رفع گیر کردن روی Closing و جلوگیری از خطای خروج بازی"},
-        {k:"autosave", n:"ذخیره خودکار هر ۵ دقیقه (Autosave)", d:"ذخیره خودکار بازی هر ۵ دقیقه وقتی ذخیره مجاز است (GTA-6-Patches002)"},
-        {k:"weather_fix_classic", n:"فیکس کلاسیک آب‌وهوا", d:"نسخه قدیمی تغییر آب‌وهوا بدون هماهنگی با فصل‌های داستان"},
-        {k:"weather_fix_xml", n:"فیکس آب‌وهوا (XML Story)", d:"نسخه XML؛ هم‌زمان با حذف لباس بدون تداخل کار می‌کند"}
+        {k:"weather_fix", n:"Full weather fix (181 days)", d:"Fixes the stuck weather in winter and GetForecastForDate without errors"},
+        {k:"sky_fix", n:"Sky and side-lighting fix", d:"Fixes the sky and side-shadow bug with safe .rodata constants"},
+        {k:"close_fix", n:"Game close fix (CE-108255-1)", d:"Fixes the hang on Closing and the exit error"},
+        {k:"autosave", n:"Autosave every 5 minutes", d:"Saves the game automatically every 5 minutes when saving is allowed (GTA-6-Patches002)"},
+        {k:"weather_fix_classic", n:"Classic weather fix", d:"Old weather change without story-season sync"},
+        {k:"weather_fix_xml", n:"Weather fix (XML Story)", d:"XML version; works alongside No Clothing without conflicts"}
       ]
     },
     {
-      title: "فریم‌ریت، وضوح و PS5 Pro",
+      title: "Frame rate, resolution and PS5 Pro",
       items: [
-        {k:"fps_60", n:"۶۰ فریم بر ثانیه (60 FPS)", d:"باز کردن قفل نرخ فریم روی 60Hz (متضاد با fps_40)"},
-        {k:"fps_40", n:"۴۰ فریم بر ثانیه (40 FPS)", d:"قفل متعادل روی 40 FPS (متضاد با fps_60)"},
-        {k:"res_1080p", n:"وضوح 1080p (تارگت رندر)", d:"کاهش وضوح هدف رندر به 1080p برای روانی بیشتر (متضاد با res_720p)"},
-        {k:"res_720p", n:"وضوح 720p (حداکثر پرفورمنس)", d:"کاهش وضوح هدف به 720p (متضاد با res_1080p)"},
-        {k:"ps5_pro_pssr", n:"تنظیمات PS5 Pro (PSSR)", d:"فعال‌سازی زنجیره آپ‌اسکیل PSSR و بهینه‌سازی شیدر (متضاد با TAA)"},
-        {k:"ps5_pro_taa", n:"تنظیمات PS5 Pro (TAA)", d:"پروفایل کامل TAA با ۴۴ وصله کیفیتی (متضاد با PSSR)"}
+        {k:"fps_60", n:"60 FPS", d:"Unlocks the frame rate at 60Hz (conflicts with fps_40)"},
+        {k:"fps_40", n:"40 FPS", d:"Balanced lock at 40 FPS (conflicts with fps_60)"},
+        {k:"res_1080p", n:"1080p resolution (render target)", d:"Lowers the render target to 1080p for smoother play (conflicts with res_720p)"},
+        {k:"res_720p", n:"720p resolution (max performance)", d:"Lowers the render target to 720p (conflicts with res_1080p)"},
+        {k:"ps5_pro_pssr", n:"PS5 Pro preset (PSSR)", d:"Enables the PSSR upscale chain and shader tuning (conflicts with TAA)"},
+        {k:"ps5_pro_taa", n:"PS5 Pro preset (TAA)", d:"Full TAA profile with 44 quality patches (conflicts with PSSR)"}
       ]
     },
     {
-      title: "گرافیک، تصویر، Ultrawide و فیلتر رنگ",
+      title: "Graphics, image, Ultrawide and color filter",
       items: [
-        {k:"no_motion_blur", n:"حذف تاری حرکت", d:"خاموش کردن کامل Motion Blur برای وضوح بالاتر در حرکت"},
-        {k:"no_depth_of_field", n:"حذف تاری پس‌زمینه", d:"خاموش کردن Depth of Field برای تصویر شفاف‌تر"},
-        {k:"no_vignette", n:"حذف تیرگی گوشه‌ها", d:"برداشتن هاله تیره اطراف تصویر در سرعت یا نشانه"},
-        {k:"no_dark_edges", n:"حذف لبه‌های تیره تصویر", d:"حذف کامل سایه لبه‌ها (فقط با sky_fix قفل منطقی دارد)"},
-        {k:"no_bloom", n:"حذف درخشش شدید (Bloom)", d:"کاهش هاله نور؛ هم‌زمان با حذف لباس بدون تداخل است"},
-        {k:"no_lens_flare", n:"حذف بازتاب لنز", d:"برداشتن نقاط و خط‌های نور لنز مقابل نور شدید"},
-        {k:"ultrawide_21_9", n:"نسبت عریض 21:9 (Ultrawide)", d:"پشتیبانی مانیتورهای عریض 21:9 و اتصال زنجیره‌ای با FOV"},
-        {k:"ultrawide_32_9", n:"نسبت فوق‌عریض 32:9", d:"پشتیبانی مانیتورهای 32:9 (متضاد با 21:9، سازگار با FOV)"},
-        {k:"fov_pct", n:"زاویه دید سفارشی (FOV %)", d:"تنظیم میدان دید اول/سوم‌شخص (0 = خاموش، با 100 = پیش‌فرض بازی)",
+        {k:"no_motion_blur", n:"No motion blur", d:"Turns Motion Blur off completely for a sharper image in motion"},
+        {k:"no_depth_of_field", n:"No depth of field", d:"Turns Depth of Field off for a clearer image"},
+        {k:"no_vignette", n:"No vignette", d:"Removes the dark halo around the screen at speed or when aiming"},
+        {k:"no_dark_edges", n:"No dark edges", d:"Removes edge shadowing completely (only logically locked with sky_fix)"},
+        {k:"no_bloom", n:"No bloom", d:"Reduces the light halo; works alongside No Clothing without conflicts"},
+        {k:"no_lens_flare", n:"No lens flare", d:"Removes lens flare dots and streaks against strong light"},
+        {k:"ultrawide_21_9", n:"Ultrawide 21:9", d:"Support for 21:9 ultrawide displays, chained with FOV"},
+        {k:"ultrawide_32_9", n:"Super ultrawide 32:9", d:"Support for 32:9 displays (conflicts with 21:9, compatible with FOV)"},
+        {k:"fov_pct", n:"Custom field of view (FOV %)", d:"Sets first/third-person field of view (0 = off, 100 = game default)",
           steps:[0,75,85,90,100,110,120,130,145,160],
-          fmt:function(v){ return v ? (v + "%") : "خاموش"; }},
-        {k:"color_filter", n:"فیلتر رنگ زنده (۱۱ حالت)", d:"اعمال زنده فیلتر رنگی Vice Neon، Synthwave، Mexico، Matrix و...",
+          fmt:function(v){ return v ? (v + "%") : "Off"; }},
+        {k:"color_filter", n:"Live color filter (11 modes)", d:"Applies a live color filter: Vice Neon, Synthwave, Mexico, Matrix and more",
           steps:[0,1,2,3,4,5,6,7,8,9,10,11],
-          fmt:function(v){ return CF_NAMES[v] || ("فیلتر " + v); }},
-        {k:"color_filter_strength", n:"شدت فیلتر رنگ (۰ تا ۱۰)", d:"۰ یعنی شدت پیش‌فرض فیلتر؛ ۱ تا ۱۰ تنظیم دستی شدت است",
+          fmt:function(v){ return CF_NAMES[v] || ("Filter " + v); }},
+        {k:"color_filter_strength", n:"Color filter strength (0 to 10)", d:"0 is the filter's default strength; 1 to 10 sets it manually",
           param:true, steps:[0,1,2,3,4,5,6,7,8,9,10],
-          fmt:function(v){ return v ? (v + " / 10") : "پیش‌فرض"; }}
+          fmt:function(v){ return v ? (v + " / 10") : "Default"; }}
       ]
     },
     {
-      title: "دوربین، گیم‌پلی و اکشن",
+      title: "Camera, gameplay and action",
       items: [
-        {k:"first_person", n:"نمای اول‌شخص", d:"جابه‌جایی بین نمای اول‌شخص و سوم‌شخص داخل بازی", hk:"R3 + D-pad Right"},
-        {k:"freecam", n:"دوربین آزاد (Freecam)", d:"منتقل‌شده به 0x0e804000؛ هم‌زمان با max_criminal و gyro_aim کار می‌کند"},
-        {k:"no_camera_shake", n:"حذف لرزش دوربین", d:"حذف تکان‌های دوربین در انفجار، تصادف و تیراندازی"},
-        {k:"gyro_aim", n:"نشانه با ژیروسکوپ (Gyro Aim)", d:"کنترل حرکتی نشانه با DualSense (سازگار با Freecam)"},
-        {k:"dismemberment", n:"قطع عضو در انفجار", d:"فعال‌سازی قطع عضو پیشرفته روی انفجارها (سازگار با gore_dead)"},
-        {k:"dismemberment_chance", n:"احتمال قطع عضو (%)", d:"درصد احتمال رخداد قطع عضو از ۰ تا ۱۰۰٪",
+        {k:"first_person", n:"First person view", d:"Switches between first and third person in game", hk:"R3 + D-pad Right"},
+        {k:"freecam", n:"Free camera (Freecam)", d:"Moved to 0x0e804000; works alongside max_criminal and gyro_aim"},
+        {k:"no_camera_shake", n:"No camera shake", d:"Removes camera shake from explosions, crashes and shooting"},
+        {k:"gyro_aim", n:"Gyro aim", d:"Motion aiming with the DualSense (compatible with Freecam)"},
+        {k:"dismemberment", n:"Explosion dismemberment", d:"Enables advanced dismemberment on explosions (compatible with gore_dead)"},
+        {k:"dismemberment_chance", n:"Dismemberment chance (%)", d:"Chance of dismemberment, from 0 to 100%",
           param:true, steps:[25,50,75,100],
           fmt:function(v){ return v + "%"; }},
-        {k:"gore_dead", n:"خون و آسیب روی اجساد", d:"ثبت آسیب و جلوه‌های خون روی اجساد (سازگار با قطع عضو)"},
-        {k:"unlock_hidden", n:"باز کردن تنظیمات مخفی منو", d:"آزادسازی گزینه‌های پنهان بازی (زنجیره‌ای و سازگار با رادیو)"},
-        {k:"skip_intro", n:"رد کردن لوگوی شروع", d:"پرش از ویدیوی لوگوی Rockstar هنگام اجرای بازی"},
-        {k:"uncensored", n:"حذف سانسور منطقه‌ای", d:"آزادسازی صحنه‌های سانسورشده نسخه‌های AU/NZ"}
+        {k:"gore_dead", n:"Blood and damage on bodies", d:"Keeps damage and blood effects on dead bodies (compatible with dismemberment)"},
+        {k:"unlock_hidden", n:"Unlock hidden menu settings", d:"Unlocks hidden game options (chained, compatible with radio)"},
+        {k:"skip_intro", n:"Skip intro logos", d:"Skips the Rockstar logo video at game start"},
+        {k:"uncensored", n:"Remove regional censorship", d:"Unlocks the scenes censored in the AU/NZ versions"}
       ]
     },
     {
-      title: "رادیو اختصاصی (Custom Radio)",
+      title: "Custom Radio",
       items: [
-        {k:"custom_radio", n:"رادیو اختصاصی داخل بازی", d:"پخش MP3/FLAC/WAV/OGG از /data/vi-patch/radio/ یا usbX/radio/ روی ایستگاه Custom", hk:"Station Wheel"},
-        {k:"custom_radio_vol", n:"صدای رادیو اختصاصی (۰ تا ۱۰)", d:"سطح صدای رادیو اختصاصی (ارسال زنده روی UDP 9112)",
+        {k:"custom_radio", n:"Custom radio in game", d:"Plays MP3/FLAC/WAV/OGG from /data/vi-patch/radio/ or usbX/radio/ on the Custom station", hk:"Station Wheel"},
+        {k:"custom_radio_vol", n:"Custom radio volume (0 to 10)", d:"Volume of the custom radio (sent live over UDP 9112)",
           param:true, steps:[0,1,2,3,4,5,6,7,8,9,10],
           fmt:function(v){ return v + " / 10"; }},
-        {k:"custom_radio_car_only", n:"پخش فقط داخل خودرو", d:"۱ = فقط داخل خودرو روی ایستگاه Custom؛ ۰ = پخش همیشگی", param:true}
+        {k:"custom_radio_car_only", n:"Play only in vehicles", d:"1 = only in vehicles on the Custom station; 0 = always", param:true}
       ]
     },
     {
-      title: "چیت‌ها و پیشرفت",
+      title: "Cheats and progress",
       items: [
-        {k:"unlimited_cash_20k", n:"پول نامحدود ($20,000)", d:"ثابت نگه داشتن پول روی حدود ۲۰ هزار دلار (سازگار و زنجیره‌ای با no_money_decrease)"},
-        {k:"no_money_decrease", n:"جلوگیری از کاهش پول", d:"کم نشدن پول هنگام خرید؛ هم‌زمان با unlimited_cash_20k کار می‌کند"},
-        {k:"max_relationship", n:"حداکثر امتیاز رابطه", d:"پر کردن کامل نوار رابطه بین جیسون و لوسیا (۱۰۰)"},
-        {k:"max_criminal", n:"پروفایل جنایی Professional", d:"تنظیم سطح خلافکاری روی حالت حرفه‌ای (سازگار با Freecam)"},
-        {k:"no_criminal", n:"پروفایل همیشه حرفه‌ای (VI-Patch)", d:"قفل سطح پروفایل خلافکاری روی Always Professional (متضاد با max_criminal)"},
-        {k:"max_strength", n:"حداکثر قدرت بدنی", d:"تنظیم قدرت (Strength) هر دو شخصیت روی ۱۰۰"},
-        {k:"max_cardio", n:"حداکثر استقامت", d:"تنظیم استقامت (Cardio) هر دو شخصیت روی ۱۰۰"},
-        {k:"max_focus", n:"حداکثر تمرکز", d:"تنظیم تمرکز (Focus) هر دو شخصیت روی ۷۵"},
-        {k:"never_wanted", n:"پلیس هرگز تعقیب نکند (Never Wanted)", d:"نگه داشتن سطح تعقیب پلیس روی صفر ستاره (تنظیم زنده؛ متضاد با افزایش/کاهش ستاره)"},
-        {k:"wanted_increase", n:"افزایش سطح تعقیب پلیس (+۱ ستاره)", d:"افزودن ۱ ستاره پلیس با هر فشار کلید ترکیبی داخل بازی (تا ۵ ستاره؛ متضاد با Never Wanted)", hk:"L3 + D-pad Up"},
-        {k:"wanted_decrease", n:"کاهش سطح تعقیب پلیس (-۱ ستاره)", d:"کم کردن ۱ ستاره پلیس با هر فشار کلید ترکیبی داخل بازی (تا ۰ ستاره؛ متضاد با Never Wanted)", hk:"L3 + D-pad Down"}
+        {k:"unlimited_cash_20k", n:"Unlimited cash ($20,000)", d:"Keeps the money at about $20,000 (chained with no_money_decrease)"},
+        {k:"no_money_decrease", n:"No money decrease", d:"Money does not drop when buying; works alongside unlimited_cash_20k"},
+        {k:"max_relationship", n:"Max relationship", d:"Fills the Jason and Lucia relationship bar completely (100)"},
+        {k:"max_criminal", n:"Professional criminal profile", d:"Sets the criminal level to Professional (compatible with Freecam)"},
+        {k:"no_criminal", n:"Always Professional profile (VI-Patch)", d:"Locks the criminal profile on Always Professional (conflicts with max_criminal)"},
+        {k:"max_strength", n:"Max strength", d:"Sets Strength to 100 for both characters"},
+        {k:"max_cardio", n:"Max cardio", d:"Sets Cardio to 100 for both characters"},
+        {k:"max_focus", n:"Max focus", d:"Sets Focus to 75 for both characters"},
+        {k:"never_wanted", n:"Never wanted", d:"Keeps the wanted level at zero stars (live setting; conflicts with star increase/decrease)"},
+        {k:"wanted_increase", n:"Increase wanted level (+1 star)", d:"Adds 1 star with each button combo in game (up to 5 stars; conflicts with Never Wanted)", hk:"L3 + D-pad Up"},
+        {k:"wanted_decrease", n:"Decrease wanted level (-1 star)", d:"Removes 1 star with each button combo in game (down to 0 stars; conflicts with Never Wanted)", hk:"L3 + D-pad Down"}
       ]
     },
     {
-      title: "مدل کاراکتر و لباس",
+      title: "Character model and clothing",
       items: [
-        {k:"no_clothing", n:"حذف / پوشیدن لباس", d:"عوض کردن وضعیت لباس روی جیسون، لوسیا، مندی و ویکی (سازگار با همه)", hk:"Hold D-pad Down + R3"},
-        {k:"mandy_lucia", n:"جایگزینی Mandy به‌جای Lucia", d:"جابه‌جا شده به 0x08f69400؛ هم‌زمان با no_clothing بدون تداخل است"},
-        {k:"vicky_lucia", n:"جایگزینی Vicky به‌جای Lucia", d:"هم‌زمان با no_clothing بدون تداخل؛ فقط با Mandy متضاد است"}
+        {k:"no_clothing", n:"Remove / put on clothing", d:"Toggles clothing on Jason, Lucia, Mandy and Vicky (compatible with all)", hk:"Hold D-pad Down + R3"},
+        {k:"mandy_lucia", n:"Mandy replaces Lucia", d:"Moved to 0x08f69400; works alongside no_clothing without conflicts"},
+        {k:"vicky_lucia", n:"Vicky replaces Lucia", d:"Works alongside no_clothing without conflicts; conflicts only with Mandy"}
       ]
     }
   ];
@@ -433,7 +433,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
           '<div class="info">' +
             '<div class="row1"><span class="pname">' + it.n + '</span><span class="pkey">' + it.k + '</span>' + hkHtml + '</div>' +
             '<div class="desc">' + it.d + '</div>' +
-            '<div class="meta"><span class="tag idle" id="st_' + it.k + '">در انتظار</span><span class="tag lock" id="lk_' + it.k + '" style="display:none"></span></div>' +
+            '<div class="meta"><span class="tag idle" id="st_' + it.k + '">Waiting</span><span class="tag lock" id="lk_' + it.k + '" style="display:none"></span></div>' +
           '</div>' + ctlHtml;
         if (it.steps){
           var ctlBox = row.querySelector(".step-ctl");
@@ -513,7 +513,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
 
       if (blocker){
         if (lk.style.display !== "inline-block") lk.style.display = "inline-block";
-        setTextIfChanged("lk_" + k, "قفل: " + blocker + "=1");
+        setTextIfChanged("lk_" + k, "Locked: " + blocker + "=1");
       } else if (lk.style.display !== "none"){
         lk.style.display = "none";
       }
@@ -522,7 +522,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
       var stTxt, stCls;
       if (!raw){
         stCls = "tag idle";
-        stTxt = it.param ? "تنظیم زنده" : (state.last_run.has_run ? "ثبت نشده" : "در انتظار اجرا");
+        stTxt = it.param ? "Live setting" : (state.last_run.has_run ? "Not applied" : "Waiting for run");
       } else if (raw.indexOf("APPLIED") === 0){
         stCls = "tag applied";
         stTxt = raw;
@@ -538,21 +538,21 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
     });
 
     setClassIfChanged(document.getElementById("sw_web_auto_open"), "sw" + (state.cfg.web_auto_open ? " on" : ""));
-    setTextIfChanged("cntPill", onCount + " / " + MAIN_COUNT + " روشن");
+    setTextIfChanged("cntPill", onCount + " / " + MAIN_COUNT + " on");
 
     var gp = document.getElementById("gamePill");
     if (state.game_running){
       setClassIfChanged(gp, "pill live");
-      setTextIfChanged("gameTxt", "GTA VI در حال اجرا (PID " + state.pid + ")");
+      setTextIfChanged("gameTxt", "GTA VI running (PID " + state.pid + ")");
     } else if (state.last_run.has_run && state.last_run.exited){
       setClassIfChanged(gp, "pill wait");
-      setTextIfChanged("gameTxt", "آماده اجرا (آخرین خروج سالم PID " + state.last_run.pid + ")");
+      setTextIfChanged("gameTxt", "Ready (last clean exit PID " + state.last_run.pid + ")");
     } else {
       setClassIfChanged(gp, "pill wait");
-      setTextIfChanged("gameTxt", "در انتظار اجرای GTA VI");
+      setTextIfChanged("gameTxt", "Waiting for GTA VI");
     }
 
-    setTextIfChanged("appliedPill", state.last_run.has_run ? ("اعمال‌شده: " + state.last_run.applied_count) : "اعمال‌شده: —");
+    setTextIfChanged("appliedPill", state.last_run.has_run ? ("Applied: " + state.last_run.applied_count) : "Applied: —");
 
     CATS.forEach(function(cat, ci){
       var c = 0;
@@ -617,7 +617,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
     }
     var blocker = lockReason(k);
     if (blocker){
-      showToast("گزینه " + k + " به‌دلیل فعال بودن " + blocker + "=1 قفل است. ابتدا " + blocker + " را خاموش کنید.", "warn");
+      showToast("Option " + k + " is locked because " + blocker + "=1 is on. Turn " + blocker + " off first.", "warn");
       return;
     }
     var it = ITEM_MAP[k];
@@ -646,7 +646,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
     editEpoch++;
     saveSeq++;
     updateUI();
-    showToast("تنظیمات پیشنهادی روی صفحه اعمال شد؛ برای ثبت نهایی «ذخیره تنظیمات» را بزنید.", "");
+    showToast("Recommended settings applied on screen; press Save settings to keep them.", "");
   }
 
   function saveConfig(isAuto){
@@ -676,22 +676,22 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
       body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); }).then(function(d){
       inFlightSaves = Math.max(0, inFlightSaves - 1);
-      if (!d || !d.ok){ showToast("خطا در ذخیره تنظیمات!", "err"); return; }
+      if (!d || !d.ok){ showToast("Error saving settings!", "err"); return; }
       if (seq !== saveSeq || snapEpoch !== editEpoch) return;
       state.dirty = false;
       if (d.config) state.cfg = d.config;
       sanitizeConflicts(state.cfg);
       updateUI();
       if (d.game_running){
-        showToast("تنظیمات ذخیره شد (پارامترهای زنده بلافاصله اعمال می‌شوند؛ هوک‌های جدید پس از ری‌استارت GTA VI).", "warn");
+        showToast("Settings saved (live parameters apply at once; new hooks after restarting GTA VI).", "warn");
       } else if (isAutoSave){
-        showToast("تنظیمات به‌صورت خودکار در /data/gtavi_custom/config.txt ذخیره شد.", "");
+        showToast("Settings saved automatically to /data/gtavi_custom/config.txt.", "");
       } else {
-        showToast("تنظیمات با موفقیت در /data/gtavi_custom/config.txt ذخیره شد.", "");
+        showToast("Settings saved to /data/gtavi_custom/config.txt.", "");
       }
     }).catch(function(){
       inFlightSaves = Math.max(0, inFlightSaves - 1);
-      showToast("ارتباط با سرور 47972 برقرار نشد!", "err");
+      showToast("Could not reach the server on port 47972!", "err");
     });
   }
 
@@ -727,7 +727,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
 
   function closePage(){
     try { window.close(); } catch(e){}
-    showToast("اگر مرورگر PS5 بسته نشد، دکمه دایره (○) یا دکمه PS را بزنید.", "warn");
+    showToast("If the PS5 browser did not close, press Circle (○) or the PS button.", "warn");
   }
 
   function navItems(){ return Array.prototype.slice.call(document.querySelectorAll(".nav")); }
@@ -787,7 +787,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
       lastActAt = now;
       if (act === "save") saveConfig(false);
       else if (act === "preset") applyPreset();
-      else if (act === "refresh") { loadState(true); showToast("وضعیت بروزرسانی شد.", ""); }
+      else if (act === "refresh") { loadState(true); showToast("Status refreshed.", ""); }
       else if (act === "close") closePage();
     }
   }
@@ -798,7 +798,7 @@ html,body{min-height:100%;background:#12081c;color:var(--text);
 
   document.getElementById("btnSave").addEventListener("click", function(){ saveConfig(false); });
   document.getElementById("btnPreset").addEventListener("click", applyPreset);
-  document.getElementById("btnRefresh").addEventListener("click", function(){ loadState(true); showToast("وضعیت بروزرسانی شد.", ""); });
+  document.getElementById("btnRefresh").addEventListener("click", function(){ loadState(true); showToast("Status refreshed.", ""); });
   document.getElementById("btnClose").addEventListener("click", closePage);
   document.getElementById("autoOpenCard").addEventListener("click", function(){ toggleKey("web_auto_open", 1, false); });
 
