@@ -7,6 +7,12 @@
 
 Custom PS5 background patcher and offline WebUI for **GTA VI (`PPSA38500` v01.002.002)** on **PS5 Firmware 11.60**, forked from [ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch) by **Põùýæ**.
 
+> **This fork (dviree): GTA VI All-in-One.** Adds Autosave every 5 minutes, an English AMOLED Web UI and a ready profile.
+> **PS5 Payload Manager:** Settings → enable **Multiple Payload Sources** → add
+> `https://raw.githubusercontent.com/dviree/GTAVI_CustomPatchyee/main/repo.json`
+> Updates arrive automatically with every release.
+
+
 This fork strips out the heavy/conflict-prone stuff and keeps a clean daemon that watches for `PPSA38500` to launch, verifies original bytes before touching memory, stays out of subtitle payload caves, and gives you an offline control panel on port `47972` that works fine with a DualSense in the PS5 browser.
 
 ## What's different in this fork
