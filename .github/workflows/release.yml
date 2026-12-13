@@ -46,3 +46,23 @@ jobs:
             gh release create "$V" "GTAVI_AllInOne_$V.elf" dist/config.txt \
               --target "${{ github.sha }}" --title "GTAVI All-in-One $V" --notes-file .github/release-notes.md
           fi
+
+      - name: Update repo.json for PS5 Payload Manager
+        run: |
+          V="${{ inputs.version }}"
+          F="GTAVI_AllInOne_$V.elf"
+          SUM=$(sha256sum "$F" | cut -d' ' -f1)
+          python3 - "$V" "$F" "$SUM" <<'PY'
+          import json, sys, datetime
+          v, f, s = sys.argv[1:4]
+          r = json.load(open('repo.json'))
+          p = r['payloads'][0]
+          p.update(version=v, filename=f, checksum=s, last_update=datetime.date.today().isoformat(),
+                   url=f'https://github.com/${{ github.repository }}/releases/download/{v}/{f}')
+          json.dump(r, open('repo.json', 'w'), indent=2); open('repo.json', 'a').write('\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          git commit -m "repo.json: $V" || exit 0
+          git push origin HEAD:main
