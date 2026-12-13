@@ -45,7 +45,6 @@ struct cp_config {
     /* VI-Patch v1.9.5 ported practical features (default 0 / safe) */
     uint32_t fps_60;
     uint32_t fps_40;
-    uint32_t fps_120;
     uint32_t res_1080p;
     uint32_t res_720p;
     uint32_t ps5_pro_pssr;

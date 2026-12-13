@@ -51,7 +51,6 @@ static const struct cfg_field CFG_FIELDS[] = {
     {"mandy_lucia",           offsetof(struct cp_config, mandy_lucia),           0u,   1u},
     {"vicky_lucia",           offsetof(struct cp_config, vicky_lucia),           0u,   1u},
     {"web_auto_open",         offsetof(struct cp_config, web_auto_open),         0u,   1u},
-    {"fps_120",               offsetof(struct cp_config, fps_120),               0u,   1u},
     {"fps_60",                offsetof(struct cp_config, fps_60),                0u,   1u},
     {"fps_40",                offsetof(struct cp_config, fps_40),                0u,   1u},
     {"res_1080p",             offsetof(struct cp_config, res_1080p),             0u,   1u},
@@ -105,7 +104,7 @@ void cp_config_defaults(struct cp_config *cfg) {
     cfg->no_depth_of_field     = 1u;
     cfg->no_lens_flare         = 1u;
     cfg->autosave              = 1u;
-    cfg->fps_120               = 1u;
+    cfg->fps_60                = 1u;
     cfg->res_1080p             = 1u;
     cfg->ps5_pro_pssr          = 1u;
     cfg->web_auto_open         = 1u;
@@ -222,7 +221,6 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         "# --- VI-Patch v1.9.5 Features (default 0 / safe) ---\n"
         "fps_60=%u\n"
         "fps_40=%u\n"
-        "fps_120=%u\n"
         "res_1080p=%u\n"
         "res_720p=%u\n"
         "ps5_pro_pssr=%u\n"
@@ -258,7 +256,7 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         cfg->weather_fix_classic, cfg->weather_fix_xml, cfg->max_strength, cfg->max_cardio,
         cfg->max_focus, cfg->first_person, cfg->freecam, cfg->no_clothing,
         cfg->mandy_lucia, cfg->vicky_lucia,
-        cfg->fps_60, cfg->fps_40, cfg->fps_120, cfg->res_1080p, cfg->res_720p,
+        cfg->fps_60, cfg->fps_40, cfg->res_1080p, cfg->res_720p,
         cfg->ps5_pro_pssr, cfg->ps5_pro_taa, cfg->ultrawide_21_9, cfg->ultrawide_32_9,
         cfg->no_camera_shake, cfg->gore_dead, cfg->dismemberment, cfg->dismemberment_chance,
         cfg->no_criminal, cfg->unlock_hidden,

@@ -5,7 +5,7 @@ All-in-one payload for GTA VI (PPSA38500) on a jailbroken PS5. One ELF, configur
 - Autosave every 5 minutes (`autosave`).
 
 **Defaults / Recommended settings**
-ON: weather_fix, uncensored, max_strength, max_cardio, max_focus, max_relationship, max_criminal, close_fix, skip_intro, no_dark_edges, no_motion_blur, no_depth_of_field, no_lens_flare, autosave, fps_120 (120 FPS + HDMI 120 Hz), res_1080p, ps5_pro_pssr.
+ON: weather_fix, uncensored, max_strength, max_cardio, max_focus, max_relationship, max_criminal, close_fix, skip_intro, no_dark_edges, no_motion_blur, no_depth_of_field, no_lens_flare, autosave, fps_60, res_1080p, ps5_pro_pssr.
 Everything else OFF.
 
 **Files**

@@ -378,7 +378,7 @@ int cp_apply_all_patches(uint32_t pid, uint64_t base, struct cp_config *cfg) {
                   ((cfg->weather_fix_classic && cfg->weather_fix_xml) ? "weather_fix_classic=1" : NULL);
     c_vicky     = (cfg->mandy_lucia && cfg->vicky_lucia) ? "mandy_lucia=1" : NULL;
     c_no_crim   = (cfg->max_criminal && cfg->no_criminal) ? "max_criminal=1" : NULL;
-    c_fps40     = (cfg->fps_40 && (cfg->fps_60 || cfg->fps_120)) ? (cfg->fps_120 ? "fps_120=1" : "fps_60=1") : NULL;
+    c_fps40     = (cfg->fps_60 && cfg->fps_40) ? "fps_60=1" : NULL;
     c_res720    = (cfg->res_1080p && cfg->res_720p) ? "res_1080p=1" : NULL;
     c_pro_taa   = (cfg->ps5_pro_pssr && cfg->ps5_pro_taa) ? "ps5_pro_pssr=1" : NULL;
 
@@ -435,8 +435,7 @@ int cp_apply_all_patches(uint32_t pid, uint64_t base, struct cp_config *cfg) {
     ok += apply_custom_group(pid, base, "mandy_lucia", "Mandy Replaces Lucia", cfg->mandy_lucia, mandy_lucia_lines, 5u, NULL, 1);
     ok += apply_custom_group(pid, base, "vicky_lucia", "Vicky Replaces Lucia", cfg->vicky_lucia, vicky_lucia_lines, 5u, c_vicky, 0);
 
-    ok += apply_custom_group(pid, base, "fps_60", "60 FPS", cfg->fps_60, fps_60_lines, 5u, cfg->fps_120 ? "fps_120" : NULL, 0);
-    ok += apply_custom_group(pid, base, "fps_120", "120 FPS", cfg->fps_120, fps_120_lines, 5u, NULL, 0);
+    ok += apply_custom_group(pid, base, "fps_60", "60 FPS", cfg->fps_60, fps_60_lines, 5u, NULL, 0);
     ok += apply_custom_group(pid, base, "fps_40", "40 FPS", cfg->fps_40, fps_40_lines, 7u, c_fps40, 0);
     ok += apply_custom_group(pid, base, "res_1080p", "1080p", cfg->res_1080p, res_1080p_lines, 1u, NULL, 0);
     ok += apply_custom_group(pid, base, "res_720p", "720p", cfg->res_720p, res_720p_lines, 1u, c_res720, 0);

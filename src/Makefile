@@ -10,10 +10,10 @@ endif
 TOOL_VERSION := 1.2.1
 ELF := GTAVI_CustomPatch_v$(TOOL_VERSION).elf
 
-CFLAGS := -Wall -Wextra -Werror -Os -I. -Icore -Ipatch -Iweb -Ivt -DCP_APP_VERSION=\"$(TOOL_VERSION)\"
+CFLAGS := -Wall -Wextra -Werror -Os -I. -Icore -Ipatch -Iweb -DCP_APP_VERSION=\"$(TOOL_VERSION)\"
 LIBS := -lSceSystemService -lSceUserService
 
-SRCS := main.c core/ps5_sys.c core/ptwalk.c patch/cp_config.c patch/cp_patches.c patch/cp_runtime.c vt/hz120.c web/cp_web.c
+SRCS := main.c core/ps5_sys.c core/ptwalk.c patch/cp_config.c patch/cp_patches.c patch/cp_runtime.c web/cp_web.c
 OBJS := $(SRCS:.c=.o)
 
 all: $(ELF)
