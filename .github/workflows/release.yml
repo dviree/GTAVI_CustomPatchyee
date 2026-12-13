@@ -1,0 +1,42 @@
+name: Build and release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag, e.g. v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version
+        run: |
+          case "${{ inputs.version }}" in v*) ;; *) echo "version must start with v"; exit 1 ;; esac
+
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang lld llvm wget unzip
+
+      - name: Install ps5-payload-sdk
+        run: |
+          wget -q https://github.com/ps5-payload-dev/sdk/releases/latest/download/ps5-payload-sdk.zip
+          sudo unzip -q -d /opt ps5-payload-sdk.zip
+
+      - name: Build
+        run: |
+          make -C src PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+          cp GTAVI_CustomPatch_v*.elf "GTAVI_AllInOne_${{ inputs.version }}.elf"
+          sha256sum "GTAVI_AllInOne_${{ inputs.version }}.elf"
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ inputs.version }}" "GTAVI_AllInOne_${{ inputs.version }}.elf" \
+            --target "${{ github.sha }}" --title "${{ inputs.version }}" --notes-file .github/release-notes.md
