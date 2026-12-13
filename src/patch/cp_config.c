@@ -1,5 +1,6 @@
 /* cp_config.c -- Load, validate, and atomically save /data/gtavi_custom/config.txt. */
 #include "cp_config.h"
+#include "vt_thread.h"
 #include "cp_offsets.h"
 
 #include <ctype.h>
@@ -44,6 +45,16 @@ static const struct cfg_field CFG_FIELDS[] = {
     {"max_strength",          offsetof(struct cp_config, max_strength),          0u,   1u},
     {"autosave",              offsetof(struct cp_config, autosave),              0u,   1u},
     {"water_sun_fix",         offsetof(struct cp_config, water_sun_fix),         0u,   1u},
+    {"vicetuner",             offsetof(struct cp_config, vicetuner),             0u,   1u},
+    {"vt_fps",                offsetof(struct cp_config, vt_fps),               30u, 120u},
+    {"vt_res_pct",            offsetof(struct cp_config, vt_res_pct),            0u, 100u},
+    {"vt_refresh_hz",         offsetof(struct cp_config, vt_refresh_hz),         0u, 120u},
+    {"vt_pro_rt_half",        offsetof(struct cp_config, vt_pro_rt_half),        0u,   1u},
+    {"vt_pro_highres",        offsetof(struct cp_config, vt_pro_highres),        0u,   1u},
+    {"vt_pro_taa2u",          offsetof(struct cp_config, vt_pro_taa2u),          0u,   1u},
+    {"vt_low_bvh",            offsetof(struct cp_config, vt_low_bvh),            0u,   1u},
+    {"vt_low_shadows",        offsetof(struct cp_config, vt_low_shadows),        0u,   3u},
+    {"vt_low_reflections",    offsetof(struct cp_config, vt_low_reflections),    0u,   1u},
     {"max_cardio",            offsetof(struct cp_config, max_cardio),            0u,   1u},
     {"max_focus",             offsetof(struct cp_config, max_focus),             0u,   1u},
     {"first_person",          offsetof(struct cp_config, first_person),          0u,   1u},
@@ -103,6 +114,9 @@ void cp_config_defaults(struct cp_config *cfg) {
     cfg->close_fix          = 1u;
     cfg->autosave           = 1u;
     cfg->water_sun_fix      = 1u;
+    cfg->vicetuner          = 1u;
+    cfg->vt_fps             = 60u;
+    cfg->vt_res_pct         = 55u;
     cfg->first_person          = 1u;
     cfg->no_clothing           = 1u;
     cfg->mandy_lucia           = 1u;
@@ -249,6 +263,17 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         "# --- Extras (GTA-6-Patches002) ---\n"
         "autosave=%u\n"
         "water_sun_fix=%u\n\n"
+        "# --- ViceTuner / GTAVI Unlock FPS v1.21 (built in) ---\n"
+        "vicetuner=%u\n"
+        "vt_fps=%u\n"
+        "vt_res_pct=%u\n"
+        "vt_refresh_hz=%u\n"
+        "vt_pro_rt_half=%u\n"
+        "vt_pro_highres=%u\n"
+        "vt_pro_taa2u=%u\n"
+        "vt_low_bvh=%u\n"
+        "vt_low_shadows=%u\n"
+        "vt_low_reflections=%u\n\n"
         "# --- Web UI (port 47972) ---\n"
         "web_auto_open=%u\n",
         CP_APP_VERSION,
@@ -267,6 +292,9 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         cfg->gyro_aim, cfg->fov_pct, cfg->color_filter, cfg->color_filter_strength,
         cfg->never_wanted, cfg->wanted_increase, cfg->wanted_decrease,
         cfg->autosave, cfg->water_sun_fix,
+        cfg->vicetuner, cfg->vt_fps, cfg->vt_res_pct, cfg->vt_refresh_hz, cfg->vt_pro_rt_half,
+        cfg->vt_pro_highres, cfg->vt_pro_taa2u, cfg->vt_low_bvh, cfg->vt_low_shadows,
+        cfg->vt_low_reflections,
         cfg->web_auto_open);
 }
 
@@ -281,6 +309,7 @@ int cp_config_save_atomic_preserve(const struct cp_config *cfg_in, const char *p
         return -1;
     cfg = *cfg_in;
     cp_config_clamp(&cfg);
+    cp_vt_write_conf(&cfg);
     memset(seen, 0, sizeof(seen));
 
     if (snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", path) >= (int)sizeof(tmp_path))

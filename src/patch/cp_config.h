@@ -39,6 +39,18 @@ struct cp_config {
     uint32_t autosave;
     uint32_t water_sun_fix;
 
+    /* ViceTuner / GTAVI Unlock FPS v1.21, built in (written to /data/gtavi-unlockfps/fps.txt) */
+    uint32_t vicetuner;
+    uint32_t vt_fps;
+    uint32_t vt_res_pct;
+    uint32_t vt_refresh_hz;
+    uint32_t vt_pro_rt_half;
+    uint32_t vt_pro_highres;
+    uint32_t vt_pro_taa2u;
+    uint32_t vt_low_bvh;
+    uint32_t vt_low_shadows;
+    uint32_t vt_low_reflections;
+
     /* Web UI options */
     uint32_t web_auto_open;
 

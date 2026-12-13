@@ -13,6 +13,7 @@
 #include "patch/cp_patches.h"
 #include "patch/cp_runtime.h"
 #include "patch/cp_watersun.h"
+#include "vt/vt_thread.h"
 #include "web/cp_web.h"
 
 #include <signal.h>
@@ -78,6 +79,14 @@ int main(void) {
             logmsg("ERR", "failed to create config at %s", CP_CONFIG_PATH);
             notify("GTAVI CustomPatch | config write failed");
         }
+    }
+
+    if (cfg.vicetuner) {
+        cp_vt_write_conf(&cfg);
+        if (cp_vt_start() == 0)
+            logmsg("INFO", "ViceTuner v1.21 thread started (log: /data/gtavi-unlockfps/gtavi-unlockfps.log)");
+        else
+            logmsg("ERR", "ViceTuner v1.21 thread failed to start");
     }
 
     cp_web_start((uint16_t)CP_WEB_PORT, &web_rt);
