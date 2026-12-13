@@ -104,6 +104,9 @@ void cp_config_defaults(struct cp_config *cfg) {
     cfg->no_depth_of_field     = 1u;
     cfg->no_lens_flare         = 1u;
     cfg->autosave              = 1u;
+    cfg->fps_60                = 1u;
+    cfg->res_1080p             = 1u;
+    cfg->ps5_pro_pssr          = 1u;
     cfg->web_auto_open         = 1u;
 }
 
