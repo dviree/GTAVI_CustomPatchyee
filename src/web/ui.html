@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>GTA VI CustomPatch v1.2.1</title>
+<style>
+:root{
+  --bg:#12081c;--card:#1b0f2a;--card2:#25143a;
+  --pink:#ff2e97;--pink2:#ff6ec7;--coral:#ff8a5b;--cyan:#00e5ff;
+  --text:#f7effa;--muted:#bfa9cc;--border:#4a2368;
+  --warn:#ffb84d;--danger:#ff4d6d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#12081c;color:var(--text);
+  font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
+  line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+.hdr{
+  background:linear-gradient(135deg,#281040,#180926);
+  border:1px solid #ff2e97;border-radius:16px;padding:18px 20px;margin-bottom:16px
+}
+.hdr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column;gap:4px}
+.title{font-size:1.45rem;font-weight:800;color:#ff6ec7}
+.sub{font-size:0.86rem;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:0.82rem;font-weight:700;background:#12081c;
+  border:1px solid var(--border);color:var(--text)
+}
+.pill.live{border-color:#00e5ff;color:#00e5ff}
+.pill.wait{border-color:#ff8a5b;color:#ff8a5b}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  margin-top:14px;padding-top:14px;border-top:1px solid #34194d
+}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{
+  appearance:none;border:1px solid #6b2c7c;background:#241038;
+  color:var(--text);padding:10px 16px;border-radius:12px;font-size:0.9rem;font-weight:700;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px
+}
+.btn:hover,.btn.focus{border-color:#ff6ec7;background:#33164f}
+.btn.primary{background:#c81d77;border-color:#ff6ec7;color:#fff}
+.btn.primary:hover,.btn.primary.focus{background:#ff2e97}
+.btn.preset{border-color:#00e5ff;color:#00e5ff}
+.btn.close{border-color:#ff8a5b;color:#ff8a5b}
+.kbd{font-size:0.72rem;padding:2px 6px;border-radius:6px;background:#12081c;color:var(--muted);border:1px solid #3c1f58}
+.auto-open{
+  display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;
+  background:#12081c;border:1px solid var(--border);cursor:pointer;font-size:0.84rem
+}
+.auto-open.focus{border-color:#ff2e97}
+.toast{
+  display:none;margin-bottom:14px;padding:12px 16px;border-radius:12px;font-size:0.9rem;font-weight:600;
+  border:1px solid #00e5ff;background:#0e2538;color:#dffcff
+}
+.toast.show{display:block}
+.toast.warn{border-color:#ff8a5b;background:#321b22;color:#ffe7dc}
+.toast.err{border-color:#ff4d6d;background:#351224;color:#ffdbe2}
+.pad-hint{font-size:0.78rem;color:var(--muted);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(355px,1fr));gap:16px}
+.cat{background:#1b0f2a;border:1px solid var(--border);border-radius:16px;padding:15px}
+.cat-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #34194d}
+.cat-title{font-size:1.02rem;font-weight:800;color:#ff6ec7}
+.cat-count{font-size:0.78rem;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:9px}
+.item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;
+  border-radius:12px;background:#25143a;border:1px solid #351c52;cursor:pointer
+}
+.item:hover,.item.focus{border-color:#ff2e97;background:#331850}
+.item.locked{opacity:0.58;cursor:not-allowed;border-color:#692541}
+.item.locked.focus{border-color:#ff4d6d}
+.info{flex:1;min-width:0}
+.row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px}
+.pname{font-size:0.93rem;font-weight:700;color:var(--text)}
+.pkey{font-family:ui-monospace,Consolas,monospace;font-size:0.74rem;color:#ff6ec7;background:#36133b;padding:1px 6px;border-radius:6px}
+.hotkey{font-family:ui-monospace,Consolas,monospace;font-size:0.71rem;color:#ff8a5b;background:#351c29;border:1px solid #7d3f39;padding:1px 6px;border-radius:6px}
+.desc{font-size:0.8rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tag{font-size:0.71rem;font-weight:700;padding:2px 7px;border-radius:999px;font-family:ui-monospace,Consolas,monospace}
+.tag.applied{background:#0d2d3d;color:#00e5ff;border:1px solid #00e5ff}
+.tag.skipped{background:#2d211b;color:#ffb84d;border:1px solid #8a622a}
+.tag.conflict{background:#3a1426;color:#ff4d6d;border:1px solid #ff4d6d}
+.tag.idle{background:#1b0f2a;color:var(--muted);border:1px solid #3d2459}
+.tag.lock{font-family:inherit;background:#3b1427;color:#ff9bb0;border:1px solid #ff4d6d}
+.sw{
+  position:relative;width:48px;height:26px;flex:0 0 48px;border-radius:999px;
+  background:#3c2358;border:1px solid #603888
+}
+.sw::after{
+  content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff
+}
+.sw.on{background:#ff2e97;border-color:#ff6ec7}
+.sw.on::after{transform:translateX(22px)}
+@media (max-width:600px){
+  .wrap{padding:12px 10px 28px}
+  .grid{grid-template-columns:1fr}
+  .btn{padding:9px 12px;font-size:0.84rem}
+}
+.step-ctl{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  background:#180b28;border:1px solid #592d82;border-radius:999px;padding:3px 6px
+}
+.step-btn{
+  appearance:none;-webkit-appearance:none;padding:0;line-height:1;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;background:#32174c;color:#ff6ec7;
+  font-weight:800;font-size:0.92rem;border:1px solid #6b2c7c;user-select:none
+}
+.step-btn:hover,.step-btn:active{border-color:#ff6ec7;background:#4a2070;color:#fff}
+.step-val{
+  min-width:68px;text-align:center;font-size:0.78rem;font-weight:700;
+  color:#dffcff;padding:0 4px;white-space:nowrap
+}
+.step-val.on{color:#00e5ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="title">GTA VI CustomPatch v1.2.1 | By Põùýæ</div>
+        <div class="sub">پنل آفلاین مدیریت پچ‌های PPSA38500 (01.002.002) روی PS5 فریم‌ور 11.60 — روان و بهینه برای WebKit2</div>
+      </div>
+      <div class="pills">
+        <span id="gamePill" class="pill wait"><span class="dot"></span><span id="gameTxt">در حال بررسی...</span></span>
+        <span id="cntPill" class="pill">۰ / ۴۵ روشن</span>
+        <span id="appliedPill" class="pill">اعمال‌شده: —</span>
+        <span id="urlPill" class="pill">http://127.0.0.1:47972</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="btns">
+        <button id="btnSave" class="btn primary nav" data-act="save">ذخیره تنظیمات <span class="kbd">□</span></button>
+        <button id="btnPreset" class="btn preset nav" data-act="preset">تنظیمات پیشنهادی <span class="kbd">△</span></button>
+        <button id="btnRefresh" class="btn nav" data-act="refresh">بروزرسانی وضعیت</button>
+        <button id="btnClose" class="btn close nav" data-act="close">بستن صفحه <span class="kbd">○</span></button>
+      </div>
+      <div id="autoOpenCard" class="auto-open nav" data-key="web_auto_open" tabindex="0">
+        <span>باز شدن خودکار پنل در مرورگر PS5</span>
+        <div id="sw_web_auto_open" class="sw on"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="pad-hint">
+    <span>کنترل دسته DualSense و کیبورد: جهت‌ها برای حرکت،</span>
+    <span class="kbd">X / Enter</span><span>تغییر وضعیت،</span>
+    <span class="kbd">□</span><span>ذخیره،</span>
+    <span class="kbd">△</span><span>پیشنهادی،</span>
+    <span class="kbd">○</span><span>بستن صفحه</span>
+  </div>
+
+  <main id="grid" class="grid"></main>
+</div>
+
+<script>
+(function(){
+  var CF_NAMES = [
+    "خاموش (0)",
+    "Vice Neon (1)",
+    "Miami Pink (2)",
+    "Mexico Filter (3)",
+    "Golden Hour (4)",
+    "Synthwave (5)",
+    "Noir (6)",
+    "Old Film (7)",
+    "Night Vision (8)",
+    "Bleach (9)",
+    "Cold Blue (10)",
+    "Matrix (11)"
+  ];
+
+  var CATS = [
+    {
+      title: "فیکس‌های ضروری",
+      items: [
+        {k:"weather_fix", n:"فیکس کامل آب‌وهوا (۱۸۱ روزه)", d:"رفع گیر کردن هوا در زمستان و رفع GetForecastForDate بدون خطا"},
+        {k:"sky_fix", n:"فیکس آسمان و روشنایی کناری", d:"اصلاح باگ آسمان و سایه کناری با ثوابت امن .rodata"},
+        {k:"close_fix", n:"فیکس بستن بازی (CE-108255-1)", d:"رفع گیر کردن روی Closing و جلوگیری از خطای خروج بازی"},
+        {k:"autosave", n:"ذخیره خودکار هر ۵ دقیقه (Autosave)", d:"ذخیره خودکار بازی هر ۵ دقیقه وقتی ذخیره مجاز است (GTA-6-Patches002)"},
+        {k:"weather_fix_classic", n:"فیکس کلاسیک آب‌وهوا", d:"نسخه قدیمی تغییر آب‌وهوا بدون هماهنگی با فصل‌های داستان"},
+        {k:"weather_fix_xml", n:"فیکس آب‌وهوا (XML Story)", d:"نسخه XML؛ هم‌زمان با حذف لباس بدون تداخل کار می‌کند"}
+      ]
+    },
+    {
+      title: "فریم‌ریت، وضوح و PS5 Pro",
+      items: [
+        {k:"fps_60", n:"۶۰ فریم بر ثانیه (60 FPS)", d:"باز کردن قفل نرخ فریم روی 60Hz (متضاد با fps_40)"},
+        {k:"fps_40", n:"۴۰ فریم بر ثانیه (40 FPS)", d:"قفل متعادل روی 40 FPS (متضاد با fps_60)"},
+        {k:"res_1080p", n:"وضوح 1080p (تارگت رندر)", d:"کاهش وضوح هدف رندر به 1080p برای روانی بیشتر (متضاد با res_720p)"},
+        {k:"res_720p", n:"وضوح 720p (حداکثر پرفورمنس)", d:"کاهش وضوح هدف به 720p (متضاد با res_1080p)"},
+        {k:"ps5_pro_pssr", n:"تنظیمات PS5 Pro (PSSR)", d:"فعال‌سازی زنجیره آپ‌اسکیل PSSR و بهینه‌سازی شیدر (متضاد با TAA)"},
+        {k:"ps5_pro_taa", n:"تنظیمات PS5 Pro (TAA)", d:"پروفایل کامل TAA با ۴۴ وصله کیفیتی (متضاد با PSSR)"}
+      ]
+    },
+    {
+      title: "گرافیک، تصویر، Ultrawide و فیلتر رنگ",
+      items: [
+        {k:"no_motion_blur", n:"حذف تاری حرکت", d:"خاموش کردن کامل Motion Blur برای وضوح بالاتر در حرکت"},
+        {k:"no_depth_of_field", n:"حذف تاری پس‌زمینه", d:"خاموش کردن Depth of Field برای تصویر شفاف‌تر"},
+        {k:"no_vignette", n:"حذف تیرگی گوشه‌ها", d:"برداشتن هاله تیره اطراف تصویر در سرعت یا نشانه"},
+        {k:"no_dark_edges", n:"حذف لبه‌های تیره تصویر", d:"حذف کامل سایه لبه‌ها (فقط با sky_fix قفل منطقی دارد)"},
+        {k:"no_bloom", n:"حذف درخشش شدید (Bloom)", d:"کاهش هاله نور؛ هم‌زمان با حذف لباس بدون تداخل است"},
+        {k:"no_lens_flare", n:"حذف بازتاب لنز", d:"برداشتن نقاط و خط‌های نور لنز مقابل نور شدید"},
+        {k:"ultrawide_21_9", n:"نسبت عریض 21:9 (Ultrawide)", d:"پشتیبانی مانیتورهای عریض 21:9 و اتصال زنجیره‌ای با FOV"},
+        {k:"ultrawide_32_9", n:"نسبت فوق‌عریض 32:9", d:"پشتیبانی مانیتورهای 32:9 (متضاد با 21:9، سازگار با FOV)"},
+        {k:"fov_pct", n:"زاویه دید سفارشی (FOV %)", d:"تنظیم میدان دید اول/سوم‌شخص (0 = خاموش، با 100 = پیش‌فرض بازی)",
+          steps:[0,75,85,90,100,110,120,130,145,160],
+          fmt:function(v){ return v ? (v + "%") : "خاموش"; }},
+        {k:"color_filter", n:"فیلتر رنگ زنده (۱۱ حالت)", d:"اعمال زنده فیلتر رنگی Vice Neon، Synthwave، Mexico، Matrix و...",
+          steps:[0,1,2,3,4,5,6,7,8,9,10,11],
+          fmt:function(v){ return CF_NAMES[v] || ("فیلتر " + v); }},
+        {k:"color_filter_strength", n:"شدت فیلتر رنگ (۰ تا ۱۰)", d:"۰ یعنی شدت پیش‌فرض فیلتر؛ ۱ تا ۱۰ تنظیم دستی شدت است",
+          param:true, steps:[0,1,2,3,4,5,6,7,8,9,10],
+          fmt:function(v){ return v ? (v + " / 10") : "پیش‌فرض"; }}
+      ]
+    },
+    {
+      title: "دوربین، گیم‌پلی و اکشن",
+      items: [
+        {k:"first_person", n:"نمای اول‌شخص", d:"جابه‌جایی بین نمای اول‌شخص و سوم‌شخص داخل بازی", hk:"R3 + D-pad Right"},
+        {k:"freecam", n:"دوربین آزاد (Freecam)", d:"منتقل‌شده به 0x0e804000؛ هم‌زمان با max_criminal و gyro_aim کار می‌کند"},
+        {k:"no_camera_shake", n:"حذف لرزش دوربین", d:"حذف تکان‌های دوربین در انفجار، تصادف و تیراندازی"},
+        {k:"gyro_aim", n:"نشانه با ژیروسکوپ (Gyro Aim)", d:"کنترل حرکتی نشانه با DualSense (سازگار با Freecam)"},
+        {k:"dismemberment", n:"قطع عضو در انفجار", d:"فعال‌سازی قطع عضو پیشرفته روی انفجارها (سازگار با gore_dead)"},
+        {k:"dismemberment_chance", n:"احتمال قطع عضو (%)", d:"درصد احتمال رخداد قطع عضو از ۰ تا ۱۰۰٪",
+          param:true, steps:[25,50,75,100],
+          fmt:function(v){ return v + "%"; }},
+        {k:"gore_dead", n:"خون و آسیب روی اجساد", d:"ثبت آسیب و جلوه‌های خون روی اجساد (سازگار با قطع عضو)"},
+        {k:"unlock_hidden", n:"باز کردن تنظیمات مخفی منو", d:"آزادسازی گزینه‌های پنهان بازی (زنجیره‌ای و سازگار با رادیو)"},
+        {k:"skip_intro", n:"رد کردن لوگوی شروع", d:"پرش از ویدیوی لوگوی Rockstar هنگام اجرای بازی"},
+        {k:"uncensored", n:"حذف سانسور منطقه‌ای", d:"آزادسازی صحنه‌های سانسورشده نسخه‌های AU/NZ"}
+      ]
+    },
+    {
+      title: "رادیو اختصاصی (Custom Radio)",
+      items: [
+        {k:"custom_radio", n:"رادیو اختصاصی داخل بازی", d:"پخش MP3/FLAC/WAV/OGG از /data/vi-patch/radio/ یا usbX/radio/ روی ایستگاه Custom", hk:"Station Wheel"},
+        {k:"custom_radio_vol", n:"صدای رادیو اختصاصی (۰ تا ۱۰)", d:"سطح صدای رادیو اختصاصی (ارسال زنده روی UDP 9112)",
+          param:true, steps:[0,1,2,3,4,5,6,7,8,9,10],
+          fmt:function(v){ return v + " / 10"; }},
+        {k:"custom_radio_car_only", n:"پخش فقط داخل خودرو", d:"۱ = فقط داخل خودرو روی ایستگاه Custom؛ ۰ = پخش همیشگی", param:true}
+      ]
+    },
+    {
+      title: "چیت‌ها و پیشرفت",
+      items: [
+        {k:"unlimited_cash_20k", n:"پول نامحدود ($20,000)", d:"ثابت نگه داشتن پول روی حدود ۲۰ هزار دلار (سازگار و زنجیره‌ای با no_money_decrease)"},
+        {k:"no_money_decrease", n:"جلوگیری از کاهش پول", d:"کم نشدن پول هنگام خرید؛ هم‌زمان با unlimited_cash_20k کار می‌کند"},
+        {k:"max_relationship", n:"حداکثر امتیاز رابطه", d:"پر کردن کامل نوار رابطه بین جیسون و لوسیا (۱۰۰)"},
+        {k:"max_criminal", n:"پروفایل جنایی Professional", d:"تنظیم سطح خلافکاری روی حالت حرفه‌ای (سازگار با Freecam)"},
+        {k:"no_criminal", n:"پروفایل همیشه حرفه‌ای (VI-Patch)", d:"قفل سطح پروفایل خلافکاری روی Always Professional (متضاد با max_criminal)"},
+        {k:"max_strength", n:"حداکثر قدرت بدنی", d:"تنظیم قدرت (Strength) هر دو شخصیت روی ۱۰۰"},
+        {k:"max_cardio", n:"حداکثر استقامت", d:"تنظیم استقامت (Cardio) هر دو شخصیت روی ۱۰۰"},
+        {k:"max_focus", n:"حداکثر تمرکز", d:"تنظیم تمرکز (Focus) هر دو شخصیت روی ۷۵"},
+        {k:"never_wanted", n:"پلیس هرگز تعقیب نکند (Never Wanted)", d:"نگه داشتن سطح تعقیب پلیس روی صفر ستاره (تنظیم زنده؛ متضاد با افزایش/کاهش ستاره)"},
+        {k:"wanted_increase", n:"افزایش سطح تعقیب پلیس (+۱ ستاره)", d:"افزودن ۱ ستاره پلیس با هر فشار کلید ترکیبی داخل بازی (تا ۵ ستاره؛ متضاد با Never Wanted)", hk:"L3 + D-pad Up"},
+        {k:"wanted_decrease", n:"کاهش سطح تعقیب پلیس (-۱ ستاره)", d:"کم کردن ۱ ستاره پلیس با هر فشار کلید ترکیبی داخل بازی (تا ۰ ستاره؛ متضاد با Never Wanted)", hk:"L3 + D-pad Down"}
+      ]
+    },
+    {
+      title: "مدل کاراکتر و لباس",
+      items: [
+        {k:"no_clothing", n:"حذف / پوشیدن لباس", d:"عوض کردن وضعیت لباس روی جیسون، لوسیا، مندی و ویکی (سازگار با همه)", hk:"Hold D-pad Down + R3"},
+        {k:"mandy_lucia", n:"جایگزینی Mandy به‌جای Lucia", d:"جابه‌جا شده به 0x08f69400؛ هم‌زمان با no_clothing بدون تداخل است"},
+        {k:"vicky_lucia", n:"جایگزینی Vicky به‌جای Lucia", d:"هم‌زمان با no_clothing بدون تداخل؛ فقط با Mandy متضاد است"}
+      ]
+    }
+  ];
+
+  /* ONLY true logical mutual exclusions; all internal cave conflicts are resolved in v1.2.1 */
+  var CONFLICTS = {
+    weather_fix:         ["weather_fix_classic","weather_fix_xml"],
+    weather_fix_classic: ["weather_fix","weather_fix_xml"],
+    weather_fix_xml:     ["weather_fix","weather_fix_classic"],
+    sky_fix:             ["no_dark_edges"],
+    no_dark_edges:       ["sky_fix"],
+    mandy_lucia:         ["vicky_lucia"],
+    vicky_lucia:         ["mandy_lucia"],
+    max_criminal:        ["no_criminal"],
+    no_criminal:         ["max_criminal"],
+    fps_60:              ["fps_40"],
+    fps_40:              ["fps_60"],
+    res_1080p:           ["res_720p"],
+    res_720p:            ["res_1080p"],
+    ps5_pro_pssr:        ["ps5_pro_taa"],
+    ps5_pro_taa:         ["ps5_pro_pssr"],
+    ultrawide_21_9:      ["ultrawide_32_9"],
+    ultrawide_32_9:      ["ultrawide_21_9"],
+    never_wanted:        ["wanted_increase","wanted_decrease"],
+    wanted_increase:     ["never_wanted"],
+    wanted_decrease:     ["never_wanted"]
+  };
+
+  /* User defaults preserved: prior preset values ON/OFF + new VI-Patch features OFF (0) */
+  var PRESET = {
+    uncensored:1, unlimited_cash_20k:1, max_relationship:1, max_criminal:0,
+    no_motion_blur:1, no_depth_of_field:1, skip_intro:0, no_vignette:1,
+    weather_fix:1, sky_fix:1, close_fix:1, autosave:1,
+    no_money_decrease:0, no_dark_edges:0, no_bloom:0, no_lens_flare:0,
+    weather_fix_classic:0, weather_fix_xml:0, max_strength:0, max_cardio:0,
+    max_focus:0, first_person:1, freecam:0, no_clothing:1, mandy_lucia:1, vicky_lucia:0,
+    fps_60:0, fps_40:0, res_1080p:0, res_720p:0, ps5_pro_pssr:0, ps5_pro_taa:0,
+    ultrawide_21_9:0, ultrawide_32_9:0, no_camera_shake:0, gore_dead:0,
+    dismemberment:0, dismemberment_chance:100, no_criminal:0, unlock_hidden:0,
+    custom_radio:0, custom_radio_vol:10, custom_radio_car_only:1, gyro_aim:0,
+    fov_pct:0, color_filter:0, color_filter_strength:0,
+    never_wanted:0, wanted_increase:0, wanted_decrease:0
+  };
+
+  var ALL_KEYS = [];
+  var ALL_ITEMS = [];
+  var ITEM_MAP = {};
+  var MAIN_COUNT = 0;
+  CATS.forEach(function(c){
+    c.items.forEach(function(it){
+      ALL_KEYS.push(it.k);
+      ALL_ITEMS.push(it);
+      ITEM_MAP[it.k] = it;
+      if (!it.param) MAIN_COUNT++;
+    });
+  });
+
+  var state = { cfg: {}, patches: {}, last_run: {}, game_running: 0, pid: 0, dirty: false };
+  var uiCache = {};
+  var focusIdx = 0;
+  var lastScrollAt = 0;
+  var autoSaveTimer = null, saveSeq = 0, editEpoch = 0, inFlightSaves = 0;
+  var navMode = "dpad", lastMouseX = null, lastMouseY = null;
+  var lastToggleAt = 0, lastActAt = 0;
+  var padHoldActive = false, padSuppressClickUntil = 0;
+  var keyHoldActive = false, keySuppressClickUntil = 0;
+  var pointerInteractionUntil = 0;
+
+  function closestStepEl(el){
+    while (el && el !== document){
+      if (el.getAttribute && el.getAttribute("data-step") !== null) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function isInsideStepCtl(el){
+    while (el && el !== document){
+      if (el.classList && el.classList.contains("step-ctl")) return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  window.addEventListener("scroll", function(){ lastScrollAt = Date.now(); }, {passive:true});
+
+  function setTextIfChanged(id, val){
+    if (uiCache["t_" + id] === val) return;
+    uiCache["t_" + id] = val;
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function setClassIfChanged(el, cls){
+    if (!el || el.className === cls) return;
+    el.className = cls;
+  }
+
+  function showToast(msg, cls){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast show" + (cls ? " " + cls : "");
+  }
+
+  function sanitizeConflicts(cfg){
+    if (cfg.weather_fix){ cfg.weather_fix_classic = 0; cfg.weather_fix_xml = 0; }
+    if (cfg.weather_fix_classic){ cfg.weather_fix_xml = 0; }
+    if (cfg.sky_fix){ cfg.no_dark_edges = 0; }
+    if (cfg.mandy_lucia){ cfg.vicky_lucia = 0; }
+    if (cfg.max_criminal){ cfg.no_criminal = 0; }
+    if (cfg.fps_60){ cfg.fps_40 = 0; }
+    if (cfg.res_1080p){ cfg.res_720p = 0; }
+    if (cfg.ps5_pro_pssr){ cfg.ps5_pro_taa = 0; }
+    if (cfg.ultrawide_21_9){ cfg.ultrawide_32_9 = 0; }
+    if (cfg.never_wanted){ cfg.wanted_increase = 0; cfg.wanted_decrease = 0; }
+  }
+
+  function lockReason(key){
+    var list = CONFLICTS[key] || [];
+    for (var i = 0; i < list.length; i++){
+      if (state.cfg[list[i]]) return list[i];
+    }
+    return null;
+  }
+
+  function isItemActive(it, rawVal){
+    var v = parseInt(rawVal, 10) || 0;
+    if (it.param) return false;
+    if (it.k === "fov_pct") return (v > 0 && v !== 100);
+    return v > 0;
+  }
+
+  function renderGrid(){
+    var grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    CATS.forEach(function(cat, ci){
+      var sec = document.createElement("section");
+      sec.className = "cat";
+      sec.innerHTML = '<div class="cat-hdr"><span class="cat-title">' + cat.title +
+        '</span><span class="cat-count" id="catcnt_' + ci + '">0 / ' + cat.items.length + '</span></div>';
+      var list = document.createElement("div");
+      list.className = "list";
+      cat.items.forEach(function(it){
+        var row = document.createElement("div");
+        row.className = "item nav";
+        row.id = "row_" + it.k;
+        row.setAttribute("data-key", it.k);
+        row.setAttribute("tabindex", "0");
+        var hkHtml = it.hk ? '<span class="hotkey">' + it.hk + '</span>' : '';
+        var ctlHtml = it.steps
+          ? ('<div class="step-ctl">' +
+               '<button type="button" class="step-btn" id="dec_' + it.k + '" data-key="' + it.k + '" data-step="-1" tabindex="-1" aria-label="decrease">−</button>' +
+               '<span class="step-val" id="val_' + it.k + '">...</span>' +
+               '<button type="button" class="step-btn" id="inc_' + it.k + '" data-key="' + it.k + '" data-step="1" tabindex="-1" aria-label="increase">+</button>' +
+             '</div>')
+          : ('<div class="sw" id="sw_' + it.k + '"></div>');
+        row.innerHTML =
+          '<div class="info">' +
+            '<div class="row1"><span class="pname">' + it.n + '</span><span class="pkey">' + it.k + '</span>' + hkHtml + '</div>' +
+            '<div class="desc">' + it.d + '</div>' +
+            '<div class="meta"><span class="tag idle" id="st_' + it.k + '">در انتظار</span><span class="tag lock" id="lk_' + it.k + '" style="display:none"></span></div>' +
+          '</div>' + ctlHtml;
+        if (it.steps){
+          var ctlBox = row.querySelector(".step-ctl");
+          var decBtn = row.querySelector('[data-step="-1"]');
+          var incBtn = row.querySelector('[data-step="1"]');
+          if (decBtn){
+            decBtn.addEventListener("click", function(ev){
+              ev.preventDefault();
+              ev.stopPropagation();
+              navMode = "mouse";
+              toggleKey(it.k, -1, false);
+            });
+          }
+          if (incBtn){
+            incBtn.addEventListener("click", function(ev){
+              ev.preventDefault();
+              ev.stopPropagation();
+              navMode = "mouse";
+              toggleKey(it.k, 1, false);
+            });
+          }
+          if (ctlBox){
+            ctlBox.addEventListener("click", function(ev){
+              ev.preventDefault();
+              ev.stopPropagation();
+            });
+          }
+        }
+        row.addEventListener("click", function(ev){
+          var stEl = closestStepEl(ev.target);
+          if (it.steps && stEl){
+            ev.preventDefault();
+            ev.stopPropagation();
+            toggleKey(it.k, parseInt(stEl.getAttribute("data-step"), 10) < 0 ? -1 : 1, false);
+            return;
+          }
+          if (isInsideStepCtl(ev.target)) return;
+          toggleKey(it.k, 1, !!it.steps);
+        });
+        list.appendChild(row);
+      });
+      sec.appendChild(list);
+      grid.appendChild(sec);
+    });
+  }
+
+  function updateUI(){
+    var onCount = 0;
+    ALL_ITEMS.forEach(function(it){
+      var k = it.k;
+      var blocker = lockReason(k);
+      if (blocker && state.cfg[k]) state.cfg[k] = 0;
+      var val = parseInt(state.cfg[k], 10);
+      if (isNaN(val)) val = PRESET[k] ? PRESET[k] : 0;
+      if (isItemActive(it, val)) onCount++;
+
+      var row = document.getElementById("row_" + k);
+      var lk  = document.getElementById("lk_" + k);
+      var st  = document.getElementById("st_" + k);
+      if (!row || !lk || !st) return;
+
+      if (it.steps){
+        var vel = document.getElementById("val_" + k);
+        if (vel){
+          setTextIfChanged("val_" + k, it.fmt ? it.fmt(val) : String(val));
+          var activeCls = (val > 0 && !(k === "fov_pct" && val === 100)) ? "step-val on" : "step-val";
+          setClassIfChanged(vel, activeCls);
+        }
+      } else {
+        var sw = document.getElementById("sw_" + k);
+        if (sw) setClassIfChanged(sw, "sw" + (val ? " on" : ""));
+      }
+
+      var isFocused = row.classList.contains("focus");
+      var wantRowCls = "item nav" + (blocker ? " locked" : "") + (isFocused ? " focus" : "");
+      setClassIfChanged(row, wantRowCls);
+
+      if (blocker){
+        if (lk.style.display !== "inline-block") lk.style.display = "inline-block";
+        setTextIfChanged("lk_" + k, "قفل: " + blocker + "=1");
+      } else if (lk.style.display !== "none"){
+        lk.style.display = "none";
+      }
+
+      var raw = state.patches[k] || "";
+      var stTxt, stCls;
+      if (!raw){
+        stCls = "tag idle";
+        stTxt = it.param ? "تنظیم زنده" : (state.last_run.has_run ? "ثبت نشده" : "در انتظار اجرا");
+      } else if (raw.indexOf("APPLIED") === 0){
+        stCls = "tag applied";
+        stTxt = raw;
+      } else if (raw.indexOf("CONFLICT") === 0){
+        stCls = "tag conflict";
+        stTxt = raw;
+      } else {
+        stCls = "tag skipped";
+        stTxt = raw;
+      }
+      setClassIfChanged(st, stCls);
+      setTextIfChanged("st_" + k, stTxt);
+    });
+
+    setClassIfChanged(document.getElementById("sw_web_auto_open"), "sw" + (state.cfg.web_auto_open ? " on" : ""));
+    setTextIfChanged("cntPill", onCount + " / " + MAIN_COUNT + " روشن");
+
+    var gp = document.getElementById("gamePill");
+    if (state.game_running){
+      setClassIfChanged(gp, "pill live");
+      setTextIfChanged("gameTxt", "GTA VI در حال اجرا (PID " + state.pid + ")");
+    } else if (state.last_run.has_run && state.last_run.exited){
+      setClassIfChanged(gp, "pill wait");
+      setTextIfChanged("gameTxt", "آماده اجرا (آخرین خروج سالم PID " + state.last_run.pid + ")");
+    } else {
+      setClassIfChanged(gp, "pill wait");
+      setTextIfChanged("gameTxt", "در انتظار اجرای GTA VI");
+    }
+
+    setTextIfChanged("appliedPill", state.last_run.has_run ? ("اعمال‌شده: " + state.last_run.applied_count) : "اعمال‌شده: —");
+
+    CATS.forEach(function(cat, ci){
+      var c = 0;
+      cat.items.forEach(function(it){
+        var v = parseInt(state.cfg[it.k], 10) || 0;
+        if (it.steps ? (v > 0 && !(it.k === "fov_pct" && v === 100)) : (v > 0)) c++;
+      });
+      setTextIfChanged("catcnt_" + ci, c + " / " + cat.items.length);
+    });
+  }
+
+  function scheduleAutoSave(){
+    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(function(){
+      autoSaveTimer = null;
+      saveConfig(true);
+    }, 250);
+  }
+
+  function nextStepVal(steps, cur, dir, wrap){
+    var v = Number(cur);
+    if (!isFinite(v) || isNaN(v)) v = steps[0];
+    var stepDir = (dir < 0) ? -1 : 1;
+    var idx = -1, i;
+    for (i = 0; i < steps.length; i++){
+      if (steps[i] === v){ idx = i; break; }
+    }
+    if (idx >= 0){
+      var nextIdx = idx + stepDir;
+      if (wrap){
+        nextIdx = (nextIdx + steps.length) % steps.length;
+      } else {
+        if (nextIdx < 0) nextIdx = 0;
+        if (nextIdx >= steps.length) nextIdx = steps.length - 1;
+      }
+      return steps[nextIdx];
+    }
+    if (stepDir < 0){
+      for (i = steps.length - 1; i >= 0; i--){
+        if (steps[i] < v) return steps[i];
+      }
+      return steps[0];
+    }
+    for (i = 0; i < steps.length; i++){
+      if (steps[i] > v) return steps[i];
+    }
+    return steps[steps.length - 1];
+  }
+
+  function toggleKey(k, stepDir, allowWrap){
+    var now = Date.now();
+    if (now - lastToggleAt < 180) return;
+    lastToggleAt = now;
+    if (k === "web_auto_open"){
+      state.cfg.web_auto_open = state.cfg.web_auto_open ? 0 : 1;
+      state.dirty = true;
+      editEpoch++;
+      saveSeq++;
+      updateUI();
+      scheduleAutoSave();
+      return;
+    }
+    var blocker = lockReason(k);
+    if (blocker){
+      showToast("گزینه " + k + " به‌دلیل فعال بودن " + blocker + "=1 قفل است. ابتدا " + blocker + " را خاموش کنید.", "warn");
+      return;
+    }
+    var it = ITEM_MAP[k];
+    if (it && it.steps){
+      var raw = state.cfg[k];
+      var cur = (raw === undefined || raw === null || raw === "") ? NaN : Number(raw);
+      if (!isFinite(cur) || isNaN(cur)) cur = (PRESET[k] !== undefined) ? PRESET[k] : it.steps[0];
+      var dir = (stepDir < 0) ? -1 : 1;
+      state.cfg[k] = nextStepVal(it.steps, cur, dir, !!allowWrap);
+    } else {
+      state.cfg[k] = state.cfg[k] ? 0 : 1;
+    }
+    state.dirty = true;
+    editEpoch++;
+    saveSeq++;
+    sanitizeConflicts(state.cfg);
+    updateUI();
+    scheduleAutoSave();
+  }
+
+  function applyPreset(){
+    var keepAuto = state.cfg.web_auto_open ? 1 : 0;
+    ALL_KEYS.forEach(function(k){ state.cfg[k] = (PRESET[k] !== undefined) ? PRESET[k] : 0; });
+    state.cfg.web_auto_open = keepAuto;
+    state.dirty = true;
+    editEpoch++;
+    saveSeq++;
+    updateUI();
+    showToast("تنظیمات پیشنهادی روی صفحه اعمال شد؛ برای ثبت نهایی «ذخیره تنظیمات» را بزنید.", "");
+  }
+
+  function saveConfig(isAuto){
+    var isAutoSave = (isAuto === true);
+    if (!isAutoSave && autoSaveTimer){
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = null;
+    }
+    var snapEpoch = editEpoch;
+    var seq = ++saveSeq;
+    var payload = {};
+    ALL_KEYS.forEach(function(k){
+      var it = ITEM_MAP[k];
+      if (it && it.steps){
+        var raw = state.cfg[k];
+        var v = (raw === undefined || raw === null || raw === "") ? NaN : Number(raw);
+        payload[k] = (!isFinite(v) || isNaN(v)) ? ((PRESET[k] !== undefined) ? PRESET[k] : it.steps[0]) : Math.round(v);
+      } else {
+        payload[k] = state.cfg[k] ? 1 : 0;
+      }
+    });
+    payload.web_auto_open = state.cfg.web_auto_open ? 1 : 0;
+    inFlightSaves++;
+    fetch("/api/save", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(d){
+      inFlightSaves = Math.max(0, inFlightSaves - 1);
+      if (!d || !d.ok){ showToast("خطا در ذخیره تنظیمات!", "err"); return; }
+      if (seq !== saveSeq || snapEpoch !== editEpoch) return;
+      state.dirty = false;
+      if (d.config) state.cfg = d.config;
+      sanitizeConflicts(state.cfg);
+      updateUI();
+      if (d.game_running){
+        showToast("تنظیمات ذخیره شد (پارامترهای زنده بلافاصله اعمال می‌شوند؛ هوک‌های جدید پس از ری‌استارت GTA VI).", "warn");
+      } else if (isAutoSave){
+        showToast("تنظیمات به‌صورت خودکار در /data/gtavi_custom/config.txt ذخیره شد.", "");
+      } else {
+        showToast("تنظیمات با موفقیت در /data/gtavi_custom/config.txt ذخیره شد.", "");
+      }
+    }).catch(function(){
+      inFlightSaves = Math.max(0, inFlightSaves - 1);
+      showToast("ارتباط با سرور 47972 برقرار نشد!", "err");
+    });
+  }
+
+  function loadState(forceCfg){
+    if (!forceCfg && Date.now() - lastScrollAt < 1500) return;
+    if (forceCfg && autoSaveTimer){
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = null;
+      editEpoch++;
+    }
+    var pollEpoch = editEpoch;
+    fetch("/api/state", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      if (!d) return;
+      state.game_running = d.game_running ? 1 : 0;
+      state.pid = d.pid || 0;
+      state.patches = d.patches || {};
+      state.last_run = d.last_run || {};
+      var canApplyCfg = forceCfg
+        ? (pollEpoch === editEpoch)
+        : (!state.dirty && !autoSaveTimer && inFlightSaves === 0 && pollEpoch === editEpoch);
+      if (canApplyCfg && d.config){
+        state.cfg = d.config;
+        sanitizeConflicts(state.cfg);
+        state.dirty = false;
+      }
+      if (d.ps5_ip && d.port){
+        var hostUrl = (location.hostname && location.hostname !== "127.0.0.1") ? location.hostname : d.ps5_ip;
+        setTextIfChanged("urlPill", "http://" + hostUrl + ":" + d.port);
+      }
+      updateUI();
+    }).catch(function(){});
+  }
+
+  function closePage(){
+    try { window.close(); } catch(e){}
+    showToast("اگر مرورگر PS5 بسته نشد، دکمه دایره (○) یا دکمه PS را بزنید.", "warn");
+  }
+
+  function navItems(){ return Array.prototype.slice.call(document.querySelectorAll(".nav")); }
+  function setFocus(idx){
+    var items = navItems();
+    if (!items.length) return;
+    if (idx < 0) idx = items.length - 1;
+    if (idx >= items.length) idx = 0;
+    items.forEach(function(el){ el.classList.remove("focus"); });
+    focusIdx = idx;
+    var el = items[focusIdx];
+    el.classList.add("focus");
+    try { el.focus({preventScroll:true}); } catch(e){}
+    try { el.scrollIntoView({block:"nearest"}); } catch(e){ el.scrollIntoView(false); }
+  }
+
+  function moveSpatial(dir){
+    navMode = "dpad";
+    var items = navItems();
+    if (!items.length) return;
+    var cur = items[focusIdx] || items[0];
+    var r0 = cur.getBoundingClientRect();
+    var cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+    var best = -1, bestScore = 1e12;
+    for (var i = 0; i < items.length; i++){
+      if (i === focusIdx) continue;
+      var r = items[i].getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var dx = x - cx, dy = y - cy;
+      var ok = (dir === "up" && dy < -12) || (dir === "down" && dy > 12) ||
+               (dir === "left" && dx < -18) || (dir === "right" && dx > 18);
+      if (!ok) continue;
+      var primary = (dir === "up" || dir === "down") ? Math.abs(dy) : Math.abs(dx);
+      var cross   = (dir === "up" || dir === "down") ? Math.abs(dx) : Math.abs(dy);
+      var score = primary + cross * 2.2;
+      if (score < bestScore){ bestScore = score; best = i; }
+    }
+    if (best >= 0) setFocus(best);
+    else if (dir === "down" || dir === "left") setFocus(focusIdx + 1);
+    else setFocus(focusIdx - 1);
+  }
+
+  function activateFocused(){
+    var items = navItems();
+    var el = items[focusIdx];
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    var key = el.getAttribute("data-key");
+    if (key){
+      var it = ITEM_MAP[key];
+      toggleKey(key, 1, !!(it && it.steps));
+      return;
+    }
+    if (act){
+      var now = Date.now();
+      if (now - lastActAt < 180) return;
+      lastActAt = now;
+      if (act === "save") saveConfig(false);
+      else if (act === "preset") applyPreset();
+      else if (act === "refresh") { loadState(true); showToast("وضعیت بروزرسانی شد.", ""); }
+      else if (act === "close") closePage();
+    }
+  }
+
+  function isSyntheticClickSuppressed(now){
+    return padHoldActive || keyHoldActive || now < padSuppressClickUntil || now < keySuppressClickUntil;
+  }
+
+  document.getElementById("btnSave").addEventListener("click", function(){ saveConfig(false); });
+  document.getElementById("btnPreset").addEventListener("click", applyPreset);
+  document.getElementById("btnRefresh").addEventListener("click", function(){ loadState(true); showToast("وضعیت بروزرسانی شد.", ""); });
+  document.getElementById("btnClose").addEventListener("click", closePage);
+  document.getElementById("autoOpenCard").addEventListener("click", function(){ toggleKey("web_auto_open", 1, false); });
+
+  function onPointerDownCapture(e){
+    var now = Date.now();
+    if (isSyntheticClickSuppressed(now)) return;
+    var stEl = closestStepEl(e && e.target);
+    if (stEl){
+      navMode = "mouse";
+      pointerInteractionUntil = now + 800;
+    } else if (navMode === "mouse"){
+      pointerInteractionUntil = now + 800;
+    }
+  }
+  document.addEventListener("mousedown", onPointerDownCapture, true);
+  document.addEventListener("touchstart", onPointerDownCapture, true);
+
+  document.addEventListener("mousemove", function(e){
+    if (lastMouseX === null || lastMouseY === null){
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      return;
+    }
+    var dx = e.clientX - lastMouseX;
+    var dy = e.clientY - lastMouseY;
+    if (dx * dx + dy * dy > 4){
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      navMode = "mouse";
+    }
+  }, true);
+
+  document.addEventListener("click", function(e){
+    var now = Date.now();
+    if (isSyntheticClickSuppressed(now)){
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var stEl = closestStepEl(e.target);
+    if (stEl){
+      navMode = "mouse";
+      return;
+    }
+    if (navMode === "dpad"){
+      e.preventDefault();
+      e.stopPropagation();
+      activateFocused();
+    }
+  }, true);
+
+  document.addEventListener("keydown", function(e){
+    var now = Date.now();
+    if (e.key === "ArrowUp" || e.keyCode === 38){ e.preventDefault(); moveSpatial("up"); }
+    else if (e.key === "ArrowDown" || e.keyCode === 40){ e.preventDefault(); moveSpatial("down"); }
+    else if (e.key === "ArrowLeft" || e.keyCode === 37){ e.preventDefault(); moveSpatial("left"); }
+    else if (e.key === "ArrowRight" || e.keyCode === 39){ e.preventDefault(); moveSpatial("right"); }
+    else if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32){
+      e.preventDefault();
+      if (e.repeat || padHoldActive || now < padSuppressClickUntil || now < pointerInteractionUntil) return;
+      keyHoldActive = true;
+      keySuppressClickUntil = now + 260;
+      activateFocused();
+    }
+    else if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === "s"){ e.preventDefault(); saveConfig(false); }
+  });
+
+  document.addEventListener("keyup", function(e){
+    if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32){
+      if (keyHoldActive){
+        keyHoldActive = false;
+        keySuppressClickUntil = Date.now() + 260;
+      }
+    }
+  });
+
+  var prevBtns = {}, lastNavAt = 0;
+  var raf = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+  function readPads(){
+    if (navigator.getGamepads) return navigator.getGamepads();
+    if (navigator.webkitGetGamepads) return navigator.webkitGetGamepads();
+    return [];
+  }
+  function pollGamepad(){
+    try {
+      var pads = readPads();
+      if (pads && pads.length){
+        var now = Date.now();
+        var anyBtn0 = false;
+        for (var s = 0; s < pads.length; s++){
+          var p = pads[s];
+          if (!p || !p.buttons) continue;
+          var pb = prevBtns[s] || (prevBtns[s] = {});
+          var btn = function(i){ return !!(p.buttons[i] && p.buttons[i].pressed); };
+          if (btn(0)) anyBtn0 = true;
+          var edge = function(i){
+            var cur = btn(i), was = !!pb[i];
+            pb[i] = cur;
+            return cur && !was;
+          };
+          var e0 = edge(0);
+          if (e0 && navMode === "dpad" && !keyHoldActive && now >= keySuppressClickUntil && now >= pointerInteractionUntil){
+            padHoldActive = true;
+            padSuppressClickUntil = now + 260;
+            activateFocused();
+          }
+          if (edge(2)) saveConfig(false);
+          if (edge(3)) applyPreset();
+          if (edge(1)) closePage();
+
+          var ax = p.axes && p.axes.length > 0 ? p.axes[0] : 0;
+          var ay = p.axes && p.axes.length > 1 ? p.axes[1] : 0;
+          var dir = null;
+          if (btn(12) || ay < -0.55) dir = "up";
+          else if (btn(13) || ay > 0.55) dir = "down";
+          else if (btn(14) || ax < -0.55) dir = "left";
+          else if (btn(15) || ax > 0.55) dir = "right";
+          if (dir && now - lastNavAt > 190){
+            moveSpatial(dir);
+            lastNavAt = now;
+          }
+        }
+        if (padHoldActive && !anyBtn0){
+          padHoldActive = false;
+          padSuppressClickUntil = now + 260;
+        }
+      }
+    } catch(e){}
+    raf(pollGamepad);
+  }
+
+  renderGrid();
+  loadState(true);
+  setFocus(0);
+  setInterval(function(){ loadState(false); }, 5000);
+  raf(pollGamepad);
+})();
+</script>
+</body>
+</html>

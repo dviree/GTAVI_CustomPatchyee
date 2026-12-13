@@ -5,6 +5,7 @@
 #include "cp_patch_tables.h"
 #include "cp_patch_tables_v120.h"
 #include "cp_wanted_v121.h"
+#include "cp_patch_tables_extra.h"
 #include "cp_runtime.h"
 #include "proc_io.h"
 
@@ -416,6 +417,7 @@ int cp_apply_all_patches(uint32_t pid, uint64_t base, struct cp_config *cfg) {
     ok += apply_custom_group(pid, base, "max_relationship", "Max Relationship", cfg->max_relationship, max_relationship_lines, 2u, NULL, 0);
     ok += apply_custom_group(pid, base, "max_criminal", "Max Criminal Profile", cfg->max_criminal, max_criminal_lines, 2u, NULL, 0);
     ok += apply_custom_group(pid, base, "no_criminal", "No Criminal Profile", cfg->no_criminal, no_criminal_lines, 4u, c_no_crim, 0);
+    ok += apply_custom_group(pid, base, "autosave", "Autosave Every 5 Minutes", cfg->autosave, autosave_lines, 2u, NULL, 0);
     ok += apply_custom_group(pid, base, "no_motion_blur", "No Motion Blur", cfg->no_motion_blur, no_motion_blur_lines, 2u, NULL, 0);
     ok += apply_custom_group(pid, base, "no_depth_of_field", "No Depth of Field", cfg->no_depth_of_field, no_depth_of_field_lines, 1u, NULL, 0);
     ok += apply_custom_group(pid, base, "skip_intro", "Skip Intro Logos", cfg->skip_intro, skip_intro_lines, 2u, NULL, 0);
