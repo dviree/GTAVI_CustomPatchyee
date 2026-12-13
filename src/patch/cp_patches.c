@@ -435,12 +435,12 @@ int cp_apply_all_patches(uint32_t pid, uint64_t base, struct cp_config *cfg) {
     ok += apply_custom_group(pid, base, "mandy_lucia", "Mandy Replaces Lucia", cfg->mandy_lucia, mandy_lucia_lines, 5u, NULL, 1);
     ok += apply_custom_group(pid, base, "vicky_lucia", "Vicky Replaces Lucia", cfg->vicky_lucia, vicky_lucia_lines, 5u, c_vicky, 0);
 
-    ok += apply_custom_group(pid, base, "fps_60", "60 FPS", (cfg->vicetuner ? 0u : cfg->fps_60), fps_60_lines, 5u, NULL, 0);
-    ok += apply_custom_group(pid, base, "fps_40", "40 FPS", (cfg->vicetuner ? 0u : cfg->fps_40), fps_40_lines, 7u, c_fps40, 0);
-    ok += apply_custom_group(pid, base, "res_1080p", "1080p", (cfg->vicetuner ? 0u : cfg->res_1080p), res_1080p_lines, 1u, NULL, 0);
-    ok += apply_custom_group(pid, base, "res_720p", "720p", (cfg->vicetuner ? 0u : cfg->res_720p), res_720p_lines, 1u, c_res720, 0);
-    ok += apply_custom_group(pid, base, "ps5_pro_pssr", "PS5 Pro PSSR Preset", (cfg->vicetuner ? 0u : cfg->ps5_pro_pssr), ps5_pro_pssr_lines, 22u, NULL, 0);
-    ok += apply_custom_group(pid, base, "ps5_pro_taa", "PS5 Pro TAA Preset", (cfg->vicetuner ? 0u : cfg->ps5_pro_taa), ps5_pro_taa_lines, 44u, c_pro_taa, 0);
+    ok += apply_custom_group(pid, base, "fps_60", "60 FPS", cfg->fps_60, fps_60_lines, 5u, NULL, 0);
+    ok += apply_custom_group(pid, base, "fps_40", "40 FPS", cfg->fps_40, fps_40_lines, 7u, c_fps40, 0);
+    ok += apply_custom_group(pid, base, "res_1080p", "1080p", cfg->res_1080p, res_1080p_lines, 1u, NULL, 0);
+    ok += apply_custom_group(pid, base, "res_720p", "720p", cfg->res_720p, res_720p_lines, 1u, c_res720, 0);
+    ok += apply_custom_group(pid, base, "ps5_pro_pssr", "PS5 Pro PSSR Preset", cfg->ps5_pro_pssr, ps5_pro_pssr_lines, 22u, NULL, 0);
+    ok += apply_custom_group(pid, base, "ps5_pro_taa", "PS5 Pro TAA Preset", cfg->ps5_pro_taa, ps5_pro_taa_lines, 44u, c_pro_taa, 0);
     ok += apply_custom_group(pid, base, "gore_dead", "Gore Dead Bodies", cfg->gore_dead, gore_dead_lines, 1u, NULL, 0);
     ok += apply_custom_group(pid, base, "no_camera_shake", "No Camera Shake", cfg->no_camera_shake, no_camera_shake_lines, 3u, NULL, 0);
     ok += apply_custom_group(pid, base, "dismemberment", "Explosion Dismemberment", cfg->dismemberment, dismemberment_unlock_lines, 1u, NULL, 0);

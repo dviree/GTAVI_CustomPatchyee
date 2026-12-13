@@ -13,7 +13,6 @@
 #include "patch/cp_patches.h"
 #include "patch/cp_runtime.h"
 #include "patch/cp_watersun.h"
-#include "vt/vt_thread.h"
 #include "web/cp_web.h"
 
 #include <signal.h>
@@ -54,8 +53,6 @@ int main(void) {
     int replaced = 0;
     unsigned long last_scan_ms = 0ul;
     unsigned long last_own_try_ms = 0ul;
-    unsigned long attach_ms = 0ul;
-    int vt_running = 0;
 
     web_rt.active_pid = 0u;
     web_rt.active_base = 0ull;
@@ -81,15 +78,6 @@ int main(void) {
             logmsg("ERR", "failed to create config at %s", CP_CONFIG_PATH);
             notify("GTAVI CustomPatch | config write failed");
         }
-    }
-
-    if (cfg.vicetuner) {
-        cp_vt_write_conf(&cfg);
-        vt_running = (cp_vt_start() == 0);
-        if (vt_running)
-            logmsg("INFO", "ViceTuner v1.21 thread started (log: /data/gtavi-unlockfps/gtavi-unlockfps.log)");
-        else
-            logmsg("ERR", "ViceTuner v1.21 thread failed to start");
     }
 
     cp_web_start((uint16_t)CP_WEB_PORT, &web_rt);
@@ -125,7 +113,6 @@ int main(void) {
                     if (eboot_base(pid, &base) == 0 && base) {
                         active_pid = pid;
                         active_base = base;
-                        attach_ms = elapsed_ms();
                         web_rt.active_pid = pid;
                         web_rt.active_base = base;
                         patches_done = 0;
@@ -150,14 +137,6 @@ int main(void) {
                 if (cfg.custom_radio)
                     cp_radio_prepare_player(&cfg);
             }
-        }
-
-        /* ViceTuner freezes GTA VI at boot for its own patches: wait until it is done
-         * with this launch (at most 30 s) so the two never write at the same time. */
-        if (active_pid && active_base && !patches_done && vt_running &&
-            cp_vt_done_pid() != active_pid && now - attach_ms < 30000ul) {
-            usleep(20000);
-            continue;
         }
 
         if (active_pid && active_base && !patches_done) {

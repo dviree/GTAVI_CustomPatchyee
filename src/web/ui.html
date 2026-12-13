@@ -165,21 +165,6 @@ html,body{min-height:100%;background:#000;color:var(--text);
       ]
     },
     {
-      title: "Graphics: ViceTuner / Unlock FPS v1.21 (applied at next game start)",
-      items: [
-        {k:"vicetuner", n:"ViceTuner v1.21 built in", d:"HSgod's FPS unlocker and resolution scaler runs inside this ELF (restart the ELF after changing this switch)"},
-        {k:"vt_fps", n:"FPS target", d:"Frame rate cap", steps:[30,40,60,120], fmt:function(v){ return v + " FPS"; }},
-        {k:"vt_res_pct", n:"Internal resolution (%)", d:"TAA2U/PSSR render resolution as % of output (0 = stock)", steps:[0,40,45,50,55,60,67,75,100], fmt:function(v){ return v ? (v + "%") : "Stock"; }},
-        {k:"vt_refresh_hz", n:"Refresh rate", d:"auto = 120 Hz if the TV supports it, else 60 Hz", steps:[0,60,120], fmt:function(v){ return v ? (v + " Hz") : "Auto"; }},
-        {k:"vt_pro_rt_half", n:"PS5 Pro: half-res RT reflections", d:"Lowers RT reflections to base PS5 tier"},
-        {k:"vt_pro_highres", n:"PS5 Pro: high-res heap", d:"Needed above 67% resolution on PS5 Pro"},
-        {k:"vt_pro_taa2u", n:"PS5 Pro: TAA2U instead of PSSR", d:"Uses TAA2U upscaling on PS5 Pro"},
-        {k:"vt_low_bvh", n:"Low BVH quality", d:"Lighter RT acceleration structure"},
-        {k:"vt_low_shadows", n:"Low shadows", d:"1 = shadow map tier 1, 2 = + soft shadow filter, 3 = lowest", steps:[0,1,2,3], fmt:function(v){ return v ? ("Level " + v) : "Off"; }},
-        {k:"vt_low_reflections", n:"Low reflections", d:"Reflection map 256 -> 128"}
-      ]
-    },
-    {
       title: "Frame rate, resolution and PS5 Pro",
       items: [
         {k:"fps_60", n:"60 FPS", d:"Unlocks the frame rate at 60Hz (conflicts with fps_40)"},
@@ -276,12 +261,12 @@ html,body{min-height:100%;background:#000;color:var(--text);
     vicky_lucia:         ["mandy_lucia"],
     max_criminal:        ["no_criminal"],
     no_criminal:         ["max_criminal"],
-    fps_60:              ["fps_40","vicetuner"],
-    fps_40:              ["fps_60","vicetuner"],
-    res_1080p:           ["res_720p","vicetuner"],
-    res_720p:            ["res_1080p","vicetuner"],
-    ps5_pro_pssr:        ["ps5_pro_taa","vicetuner"],
-    ps5_pro_taa:         ["ps5_pro_pssr","vicetuner"],
+    fps_60:              ["fps_40"],
+    fps_40:              ["fps_60"],
+    res_1080p:           ["res_720p"],
+    res_720p:            ["res_1080p"],
+    ps5_pro_pssr:        ["ps5_pro_taa"],
+    ps5_pro_taa:         ["ps5_pro_pssr"],
     ultrawide_21_9:      ["ultrawide_32_9"],
     ultrawide_32_9:      ["ultrawide_21_9"],
     never_wanted:        ["wanted_increase","wanted_decrease"],
@@ -290,7 +275,7 @@ html,body{min-height:100%;background:#000;color:var(--text);
   };
 
   /* User defaults preserved: prior preset values ON/OFF + new VI-Patch features OFF (0) */
-  var PRESET = { uncensored:1, unlimited_cash_20k:0, max_relationship:1, max_criminal:1, no_motion_blur:1, no_depth_of_field:1, skip_intro:1, no_vignette:0, weather_fix:1, sky_fix:0, close_fix:1, autosave:1, water_sun_fix:1, vicetuner:1, vt_fps:60, vt_res_pct:55, vt_refresh_hz:0, vt_pro_rt_half:0, vt_pro_highres:0, vt_pro_taa2u:0, vt_low_bvh:0, vt_low_shadows:0, vt_low_reflections:0, no_money_decrease:0, no_dark_edges:1, no_bloom:0, no_lens_flare:1, weather_fix_classic:0, weather_fix_xml:0, max_strength:1, max_cardio:1, max_focus:1, first_person:0, freecam:0, no_clothing:0, mandy_lucia:0, vicky_lucia:0, fps_60:0, fps_40:0, res_1080p:0, res_720p:0, ps5_pro_pssr:0, ps5_pro_taa:0, ultrawide_21_9:0, ultrawide_32_9:0, no_camera_shake:0, gore_dead:0, dismemberment:0, dismemberment_chance:0, no_criminal:0, unlock_hidden:0, custom_radio:0, custom_radio_vol:0, custom_radio_car_only:0, gyro_aim:0, fov_pct:0, color_filter:0, color_filter_strength:0, never_wanted:0, wanted_increase:0, wanted_decrease:0 };
+  var PRESET = { uncensored:1, unlimited_cash_20k:0, max_relationship:1, max_criminal:1, no_motion_blur:1, no_depth_of_field:1, skip_intro:1, no_vignette:0, weather_fix:1, sky_fix:0, close_fix:1, autosave:1, water_sun_fix:1, no_money_decrease:0, no_dark_edges:1, no_bloom:0, no_lens_flare:1, weather_fix_classic:0, weather_fix_xml:0, max_strength:1, max_cardio:1, max_focus:1, first_person:0, freecam:0, no_clothing:0, mandy_lucia:0, vicky_lucia:0, fps_60:0, fps_40:0, res_1080p:0, res_720p:0, ps5_pro_pssr:0, ps5_pro_taa:0, ultrawide_21_9:0, ultrawide_32_9:0, no_camera_shake:0, gore_dead:0, dismemberment:0, dismemberment_chance:0, no_criminal:0, unlock_hidden:0, custom_radio:0, custom_radio_vol:0, custom_radio_car_only:0, gyro_aim:0, fov_pct:0, color_filter:0, color_filter_strength:0, never_wanted:0, wanted_increase:0, wanted_decrease:0 };
 
   var ALL_KEYS = [];
   var ALL_ITEMS = [];
@@ -497,7 +482,7 @@ html,body{min-height:100%;background:#000;color:var(--text);
       var stTxt, stCls;
       if (!raw){
         stCls = "tag idle";
-        stTxt = it.param ? "Live setting" : (it.k.indexOf("vt") === 0 || it.k === "vicetuner") ? "ViceTuner (see its log)" : (state.last_run.has_run ? "Not applied" : "Waiting for run");
+        stTxt = it.param ? "Live setting" : (state.last_run.has_run ? "Not applied" : "Waiting for run");
       } else if (raw.indexOf("APPLIED") === 0){
         stCls = "tag applied";
         stTxt = raw;
