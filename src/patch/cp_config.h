@@ -35,9 +35,8 @@ struct cp_config {
     uint32_t mandy_lucia;
     uint32_t vicky_lucia;
 
-    /* Extras from GTA-6-Patches002 (XML patches ported to the ELF) */
+    /* Autosave every 5 minutes (GTA-6-Patches002) */
     uint32_t autosave;
-
 
     /* Web UI options */
     uint32_t web_auto_open;

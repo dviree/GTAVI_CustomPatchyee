@@ -88,26 +88,26 @@ static uint32_t field_get(const struct cp_config *cfg, size_t idx) {
 }
 
 void cp_config_defaults(struct cp_config *cfg) {
-    /* Defaults = the user's profile (GTA-6-Patches002 profil/custompatch-config.txt). */
     memset(cfg, 0, sizeof(*cfg));
-    cfg->weather_fix           = 1u;
-    cfg->uncensored            = 1u;
-    cfg->max_strength          = 1u;
-    cfg->max_cardio            = 1u;
-    cfg->max_focus             = 1u;
-    cfg->max_relationship      = 1u;
-    cfg->max_criminal          = 1u;
-    cfg->close_fix             = 1u;
-    cfg->skip_intro            = 1u;
-    cfg->no_dark_edges         = 1u;   /* locks out sky_fix, so sky_fix stays 0 */
-    cfg->no_motion_blur        = 1u;
-    cfg->no_depth_of_field     = 1u;
-    cfg->no_lens_flare         = 1u;
-    cfg->autosave              = 1u;
-    cfg->fps_60                = 1u;
-    cfg->res_1080p             = 1u;
-    cfg->ps5_pro_pssr          = 1u;
+    cfg->uncensored         = 1u;
+    cfg->unlimited_cash_20k = 1u;
+    cfg->max_relationship   = 1u;
+    cfg->max_criminal       = 0u;
+    cfg->no_motion_blur     = 1u;
+    cfg->no_depth_of_field  = 1u;
+    cfg->skip_intro         = 0u;
+    cfg->no_vignette        = 1u;
+    cfg->weather_fix        = 1u;
+    cfg->sky_fix            = 1u;
+    cfg->close_fix          = 1u;
+    cfg->autosave           = 1u;
+    cfg->first_person          = 1u;
+    cfg->no_clothing           = 1u;
+    cfg->mandy_lucia           = 1u;
     cfg->web_auto_open         = 1u;
+    cfg->dismemberment_chance  = 100u;
+    cfg->custom_radio_vol      = 10u;
+    cfg->custom_radio_car_only = 1u;
 }
 
 void cp_config_clamp(struct cp_config *cfg) {
@@ -244,7 +244,7 @@ static void write_full_template(FILE *f, const struct cp_config *cfg) {
         "never_wanted=%u\n"
         "wanted_increase=%u\n"
         "wanted_decrease=%u\n\n"
-        "# --- Extras (GTA-6-Patches002) ---\n"
+        "# --- Autosave (GTA-6-Patches002) ---\n"
         "autosave=%u\n\n"
         "# --- Web UI (port 47972) ---\n"
         "web_auto_open=%u\n",

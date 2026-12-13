@@ -1,20 +1,6 @@
-All-in-one payload for GTA VI (PPSA38500) on a jailbroken PS5. One ELF, configured in the Web UI at `http://127.0.0.1:47972/` (English).
+Pouyatalebian's **GTAVI CustomPatch v1.2.1**, unchanged, with two additions:
 
-**Contains**
-- Pouyatalebian's GTAVI CustomPatch v1.2.1 (patches with stock-byte checks).
-- Autosave every 5 minutes (`autosave`).
+- The Web UI (`http://127.0.0.1:47972/`) is fully in English.
+- **Autosave every 5 minutes** (`autosave`, on by default): saves to the autosave slot every 5 minutes when the game allows saving.
 
-**Defaults / Recommended settings**
-ON: weather_fix, uncensored, max_strength, max_cardio, max_focus, max_relationship, max_criminal, close_fix, skip_intro, no_dark_edges, no_motion_blur, no_depth_of_field, no_lens_flare, autosave, fps_60, res_1080p, ps5_pro_pssr.
-Everything else OFF.
-
-**Files**
-- `GTAVI_AllInOne_<version>.elf`: the payload.
-- `config.txt`: optional. Same values as the defaults. Put it at `/data/gtavi_custom/config.txt` on the PS5 (FTP).
-
-**Use**
-1. Delete an old `/data/gtavi_custom/config.txt` from another CustomPatch build, or replace it with `config.txt` from this release.
-2. Load the ELF with your ELF loader (port 9021).
-3. Start GTA VI. Logs: `/data/gtavi_custom/`.
-
-Not tested on hardware by the maintainer of this build.
+Everything else (patches, defaults, theme) is exactly as in Pouya's release. Load the ELF with your ELF loader or PS5 Payload Manager, then start GTA VI. Log and config: `/data/gtavi_custom/`.

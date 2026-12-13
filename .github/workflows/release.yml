@@ -40,10 +40,10 @@ jobs:
         run: |
           V="${{ inputs.version }}"
           if gh release view "$V" >/dev/null 2>&1; then
-            gh release upload "$V" "GTAVI_AllInOne_$V.elf" dist/config.txt --clobber
+            gh release upload "$V" "GTAVI_AllInOne_$V.elf" --clobber
             gh release edit "$V" --title "GTAVI All-in-One $V" --notes-file .github/release-notes.md
           else
-            gh release create "$V" "GTAVI_AllInOne_$V.elf" dist/config.txt \
+            gh release create "$V" "GTAVI_AllInOne_$V.elf" \
               --target "${{ github.sha }}" --title "GTAVI All-in-One $V" --notes-file .github/release-notes.md
           fi
 
