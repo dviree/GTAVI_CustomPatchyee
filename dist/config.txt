@@ -13,7 +13,6 @@ no_motion_blur=1
 no_depth_of_field=1
 no_lens_flare=1
 autosave=1
-water_sun_fix=1
 sky_fix=0
 mandy_lucia=0
 vicky_lucia=0

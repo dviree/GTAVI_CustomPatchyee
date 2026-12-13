@@ -37,7 +37,6 @@ struct cp_config {
 
     /* Extras from GTA-6-Patches002 (XML patches ported to the ELF) */
     uint32_t autosave;
-    uint32_t water_sun_fix;
 
 
     /* Web UI options */

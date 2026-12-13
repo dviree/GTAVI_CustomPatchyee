@@ -12,7 +12,6 @@
 #include "patch/cp_config.h"
 #include "patch/cp_patches.h"
 #include "patch/cp_runtime.h"
-#include "patch/cp_watersun.h"
 #include "web/cp_web.h"
 
 #include <signal.h>
@@ -158,8 +157,6 @@ int main(void) {
             }
             cp_runtime_tick(active_pid, active_base, &cfg, own_done);
         }
-
-        cp_watersun_tick(active_pid, (int)cfg.water_sun_fix, now);
 
         usleep(200000);
     }

@@ -3,10 +3,9 @@ All-in-one payload for GTA VI (PPSA38500) on a jailbroken PS5. One ELF, configur
 **Contains**
 - Pouyatalebian's GTAVI CustomPatch v1.2.1 (patches with stock-byte checks).
 - Autosave every 5 minutes (`autosave`).
-- Water sun fix (`water_sun_fix`): dims the sun path on water under clouds. Independent implementation of Diner0l's shader patch.
 
 **Defaults / Recommended settings**
-ON: weather_fix, uncensored, max_strength, max_cardio, max_focus, max_relationship, max_criminal, close_fix, skip_intro, no_dark_edges, no_motion_blur, no_depth_of_field, no_lens_flare, autosave, water_sun_fix.
+ON: weather_fix, uncensored, max_strength, max_cardio, max_focus, max_relationship, max_criminal, close_fix, skip_intro, no_dark_edges, no_motion_blur, no_depth_of_field, no_lens_flare, autosave.
 Everything else OFF.
 
 **Files**
