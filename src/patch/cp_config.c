@@ -121,9 +121,6 @@ void cp_config_defaults(struct cp_config *cfg) {
     cfg->vt_fps                = 60u;
     cfg->vt_res_pct            = 55u;
     cfg->web_auto_open         = 1u;
-    cfg->dismemberment_chance  = 100u;
-    cfg->custom_radio_vol      = 10u;
-    cfg->custom_radio_car_only = 1u;
 }
 
 void cp_config_clamp(struct cp_config *cfg) {
