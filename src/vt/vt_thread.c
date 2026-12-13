@@ -1,14 +1,26 @@
 /* vt_thread.c -- runs HSgod's GTAVI Unlock FPS v1.21 (vt/gtavi-unlockfps.c, unmodified upstream
- * tag v1.21, commit fd6394e) as a thread of CustomPatch, so one ELF does both.
+ * tag v1.21, commit fd6394e, plus one hook line) as a thread of CustomPatch, so one ELF does both.
  * Its settings come from the vt_* keys in /data/gtavi_custom/config.txt (Web UI); they are written
  * to its own /data/gtavi-unlockfps/fps.txt, which it reloads at every GTA VI launch.
+ * One line was added upstream: VT_SESSION_DONE(pid) after a launch is fully handled, so CustomPatch
+ * can wait for it before patching (both writing while ViceTuner holds the game frozen broke patches).
  * close_fix is always 0 here: CustomPatch's close_fix patches the same site (0x065742c0). */
+#include <stdatomic.h>
+#include <stdint.h>
+
+static _Atomic uint32_t g_vt_done_pid;
+#define VT_SESSION_DONE(p) atomic_store(&g_vt_done_pid, (uint32_t)(p))
+
 #define main vt_unlockfps_main
 #include "gtavi-unlockfps.c"
 #undef main
 
 #include "vt_thread.h"
 #include <pthread.h>
+
+uint32_t cp_vt_done_pid(void) {
+    return atomic_load(&g_vt_done_pid);
+}
 
 void cp_vt_write_conf(const struct cp_config *cfg) {
     char hz[8];

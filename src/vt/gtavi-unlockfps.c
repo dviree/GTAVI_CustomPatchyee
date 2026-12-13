@@ -2478,6 +2478,7 @@ int main(void) {
             if (!g_daemon)
                 return finish(rc);
             patched_pid = pid;
+            VT_SESSION_DONE(pid); /* CustomPatch: the only change to upstream v1.21 */
             usleep(IDLE_POLL_USEC);
             continue;
         }
